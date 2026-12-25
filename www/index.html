@@ -11,53 +11,89 @@
 <style>
 :root{
   color-scheme:dark;
-  --bg:#0b0b0e;
-  --surface:#131318;
-  --panel:#18181f;
-  --panel-2:#20202a;
-  --ink:#f2f2f5;
-  --dim:#9898a8;
-  --accent:#f5a524;
-  --accent-soft:rgba(245,165,36,.16);
-  --accent-line:rgba(245,165,36,.48);
-  --red:#ef4444;
-  --line:rgba(255,255,255,.09);
-  --radius:14px;
+  --bg:#000000;
+  --surface:rgba(14,14,17,.88);
+  --panel:rgba(18,18,22,.92);
+  --panel-2:rgba(255,255,255,.12);
+  --glass:rgba(28,28,32,.66);
+  --glass-strong:rgba(22,22,26,.82);
+  --ink:#f5f5f7;
+  --dim:#8e8e93;
+  --accent:#5ac8fa;
+  --accent-2:#38bdf8;
+  --accent-soft:rgba(90,200,250,.16);
+  --accent-line:rgba(90,200,250,.48);
+  --red:#ff453a;
+  --green:#30d158;
+  --line:rgba(255,255,255,.10);
+  --line-soft:rgba(255,255,255,.06);
+  --radius:16px;
   --safe-t:env(safe-area-inset-top,0px);
   --safe-b:env(safe-area-inset-bottom,0px);
+  --ease:cubic-bezier(.22,1,.36,1);
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{height:100%;margin:0;overflow:hidden;background:var(--bg);color:var(--ink);font:13px/1.5 Vazirmatn,ui-sans-serif,system-ui,-apple-system,Tahoma,sans-serif}
-body{display:flex;flex-direction:column;padding-top:var(--safe-t);padding-bottom:var(--safe-b)}
+html,body{
+  height:100%;
+  margin:0;
+  overflow:hidden;
+  background:var(--bg);
+  color:var(--ink);
+  font:13px/1.45 Vazirmatn,-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text",system-ui,Tahoma,sans-serif;
+  -webkit-font-smoothing:antialiased;
+}
+body{
+  display:flex;
+  flex-direction:column;
+  padding-top:var(--safe-t);
+  padding-bottom:var(--safe-b);
+  background:var(--bg);
+}
 button,label.chip,input[type=text]{font:inherit}
 button,label.chip{
-  color:var(--dim);
-  background:rgba(255,255,255,.05);
-  border:1px solid var(--line);
-  border-radius:12px;
-  padding:6px 11px;
+  color:rgba(245,245,247,.78);
+  background:rgba(255,255,255,.06);
+  border:0.5px solid var(--line);
+  border-radius:99px;
+  padding:6px 12px;
   cursor:pointer;
   white-space:nowrap;
   flex:none;
-  transition:background .15s,color .15s,border-color .15s,transform .08s;
+  transition:background .18s var(--ease),color .18s var(--ease),border-color .18s var(--ease),transform .14s var(--ease),box-shadow .18s var(--ease);
   display:inline-flex;
   align-items:center;
   justify-content:center;
   gap:5px;
+  backdrop-filter:blur(18px) saturate(160%);
+  -webkit-backdrop-filter:blur(18px) saturate(160%);
 }
-button:hover:not(:disabled),label.chip:hover{background:rgba(255,255,255,.1);color:var(--ink)}
-button:active:not(:disabled){transform:scale(.96)}
-button:focus-visible,label.chip:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+button:hover:not(:disabled),label.chip:hover{background:rgba(255,255,255,.12);color:var(--ink)}
+button:active:not(:disabled){transform:scale(.94)}
+button:focus-visible,label.chip:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 button[aria-pressed=true],label.chip[data-active=true]{
   color:var(--accent);
   background:var(--accent-soft);
   border-color:var(--accent-line);
   font-weight:700;
 }
-button:disabled{opacity:.32;cursor:not-allowed}
-button.primary{background:var(--accent);color:#171104;border-color:transparent;font-weight:700;padding:9px 18px}
-button.primary:hover:not(:disabled){background:#ffb83f;color:#171104}
-button.danger{color:#ff8f8f;border-color:rgba(239,68,68,.35);background:rgba(239,68,68,.1)}
+button:disabled{opacity:.3;cursor:not-allowed}
+button.primary{
+  background:var(--accent);
+  color:#041521;
+  border-color:transparent;
+  font-weight:700;
+  padding:10px 20px;
+  box-shadow:0 4px 18px rgba(90,200,250,.28);
+}
+button.primary:hover:not(:disabled){background:#7dd3fc;color:#041521}
+button.secondary-cta{
+  background:rgba(255,255,255,.14);
+  color:#fff;
+  border-color:rgba(255,255,255,.18);
+  font-weight:600;
+  padding:10px 18px;
+}
+button.danger{color:#ff6961;border-color:rgba(255,69,58,.32);background:rgba(255,69,58,.12)}
 input[type=file]{display:none}
 [hidden]{display:none!important}
 
@@ -66,7 +102,7 @@ main{
   flex:1;
   min-height:0;
   width:100%;
-  max-width:720px;
+  max-width:740px;
   margin:0 auto;
   align-self:center;
   display:flex;
@@ -74,45 +110,56 @@ main{
   background:var(--bg);
 }
 @media (min-width:900px){
-  body{background:radial-gradient(80% 50% at 50% 0%,#1d1a14 0%,#09090b 65%)}
-  main{max-width:860px;border-inline:1px solid var(--line);box-shadow:0 0 80px rgba(0,0,0,.6)}
+  body{background:radial-gradient(65% 45% at 50% 0%,#1c1c20 0%,#000 72%)}
+  main{
+    max-width:860px;
+    border-inline:0.5px solid var(--line-soft);
+    box-shadow:0 0 100px rgba(0,0,0,.85);
+  }
 }
 
-/* Top Bar */
+/* Top Bar — Apple Floating Minimal Header */
 .topbar{
   display:flex;
   align-items:center;
   justify-content:space-between;
   gap:6px;
-  padding:8px 10px 6px;
+  padding:8px 12px 6px;
   overflow-x:auto;
   scrollbar-width:none;
   flex:none;
 }
 .topbar::-webkit-scrollbar{display:none}
-.topbar .group{display:flex;align-items:center;gap:5px;flex:none}
-.icon-btn{padding:6px 9px;border-radius:10px;font-size:12px}
+.topbar .group{display:flex;align-items:center;gap:6px;flex:none}
+.icon-btn{
+  padding:6px 10px;
+  border-radius:99px;
+  font-size:11.5px;
+  font-weight:600;
+  min-height:30px;
+  background:rgba(255,255,255,.07);
+}
 #tc{
   direction:ltr;
   font-variant-numeric:tabular-nums;
-  font-weight:700;
-  font-size:12px;
-  letter-spacing:.05em;
-  padding:4px 11px;
+  font-weight:600;
+  font-size:11.5px;
+  letter-spacing:.06em;
+  padding:5px 12px;
   border-radius:99px;
-  background:rgba(255,255,255,.06);
-  border:1px solid var(--line);
-  color:var(--ink);
+  background:rgba(255,255,255,.07);
+  border:0.5px solid var(--line);
+  color:rgba(245,245,247,.9);
   display:inline-flex;
   align-items:center;
   gap:6px;
 }
-#tc .dot{width:7px;height:7px;border-radius:50%;background:var(--dim);opacity:.45}
-body.rec #tc{background:rgba(239,68,68,.2);border-color:rgba(239,68,68,.6);color:#fff}
+#tc .dot{width:6px;height:6px;border-radius:50%;background:var(--dim);opacity:.5}
+body.rec #tc{background:rgba(255,69,58,.24);border-color:rgba(255,69,58,.6);color:#fff}
 body.rec #tc .dot{background:var(--red);opacity:1;animation:blink 1s steps(2) infinite}
-@keyframes blink{50%{opacity:.15}}
+@keyframes blink{50%{opacity:.2}}
 
-/* Viewfinder */
+/* Viewfinder Stage */
 #stage{
   flex:1;
   min-height:0;
@@ -120,12 +167,13 @@ body.rec #tc .dot{background:var(--red);opacity:1;animation:blink 1s steps(2) in
   display:grid;
   place-items:center;
   margin:0 8px;
-  border-radius:20px;
-  background:#050507;
-  border:1px solid var(--line);
+  border-radius:26px;
+  background:#050506;
+  border:0.5px solid rgba(255,255,255,.09);
   overflow:hidden;
   user-select:none;
   touch-action:manipulation;
+  box-shadow:inset 0 0 0 0.5px rgba(255,255,255,.04);
 }
 #out,#assist,#gridCanvas{
   position:absolute;
@@ -137,23 +185,30 @@ body.rec #tc .dot{background:var(--red);opacity:1;animation:blink 1s steps(2) in
 #assist,#gridCanvas{pointer-events:none}
 #reticle{
   position:absolute;
-  width:56px;
-  height:56px;
+  width:62px;
+  height:62px;
   border:1.5px solid var(--accent);
-  border-radius:50%;
-  transform:translate(-50%,-50%) scale(1.2);
+  border-radius:10px;
+  transform:translate(-50%,-50%) scale(1.25);
   opacity:0;
   pointer-events:none;
-  box-shadow:0 0 0 1px rgba(0,0,0,.4);
-  transition:opacity .25s,transform .18s;
+  box-shadow:0 0 0 1px rgba(0,0,0,.35),inset 0 0 12px rgba(90,200,250,.10);
+  transition:opacity .22s var(--ease),transform .22s var(--ease);
 }
+#reticle::before,#reticle::after{
+  content:"";
+  position:absolute;
+  background:var(--accent);
+}
+#reticle::before{width:6px;height:1px;top:50%;left:-1px;box-shadow:56px 0 0 var(--accent)}
+#reticle::after{height:6px;width:1px;left:50%;top:-1px;box-shadow:0 56px 0 var(--accent)}
 #reticle.show{opacity:1;transform:translate(-50%,-50%) scale(1)}
 
 /* HUD Overlays */
 #hud-tl{
   position:absolute;
-  top:10px;
-  left:10px;
+  top:12px;
+  left:12px;
   display:flex;
   flex-direction:column;
   gap:6px;
@@ -161,91 +216,144 @@ body.rec #tc .dot{background:var(--red);opacity:1;animation:blink 1s steps(2) in
   z-index:2;
 }
 #hist{
-  width:92px;
-  height:42px;
-  background:rgba(0,0,0,.58);
-  border:1px solid rgba(255,255,255,.14);
-  border-radius:9px;
-  backdrop-filter:blur(6px);
+  width:88px;
+  height:38px;
+  background:rgba(12,12,15,.52);
+  border:0.5px solid rgba(255,255,255,.14);
+  border-radius:10px;
+  backdrop-filter:blur(14px);
+  -webkit-backdrop-filter:blur(14px);
 }
 #hist[hidden]{display:none}
 #meter{
-  width:92px;
-  height:6px;
+  width:88px;
+  height:5px;
   border-radius:99px;
   background:rgba(0,0,0,.55);
   overflow:hidden;
-  border:1px solid rgba(255,255,255,.12);
+  border:0.5px solid rgba(255,255,255,.12);
   display:none;
 }
 body.rec #meter.active{display:block}
-#meter i{display:block;height:100%;width:0%;background:linear-gradient(90deg,#22c55e,#eab308,#ef4444);transition:width .06s linear}
+#meter i{display:block;height:100%;width:0%;background:linear-gradient(90deg,var(--green),var(--accent),var(--red));transition:width .06s linear}
 
 #hud-tr{
   position:absolute;
-  top:10px;
-  right:10px;
+  top:12px;
+  right:12px;
   display:flex;
   gap:5px;
   align-items:center;
   z-index:2;
 }
 .badge{
-  font-size:10.5px;
+  font-size:10px;
   font-weight:700;
-  padding:2px 8px;
-  border-radius:8px;
-  background:rgba(0,0,0,.58);
-  border:1px solid rgba(255,255,255,.14);
-  color:#e4e4ec;
-  backdrop-filter:blur(6px);
+  letter-spacing:.02em;
+  padding:3px 9px;
+  border-radius:99px;
+  background:rgba(14,14,17,.56);
+  border:0.5px solid rgba(255,255,255,.14);
+  color:rgba(245,245,247,.92);
+  backdrop-filter:blur(14px) saturate(160%);
+  -webkit-backdrop-filter:blur(14px) saturate(160%);
   direction:ltr;
 }
-.badge.amber{color:var(--accent);border-color:var(--accent-line)}
+.badge.amber{color:var(--accent);border-color:var(--accent-line);background:rgba(8,28,42,.58)}
 .badge[hidden]{display:none}
+
+/* Floating Apple-style Lens Switcher Pill inside Viewfinder */
+#quickLens{
+  position:absolute;
+  bottom:12px;
+  left:50%;
+  transform:translateX(-50%);
+  display:inline-flex;
+  align-items:center;
+  gap:3px;
+  padding:3px;
+  border-radius:99px;
+  background:rgba(12,12,15,.56);
+  border:0.5px solid rgba(255,255,255,.16);
+  backdrop-filter:blur(22px) saturate(180%);
+  -webkit-backdrop-filter:blur(22px) saturate(180%);
+  z-index:3;
+  direction:ltr;
+  max-width:calc(100% - 120px);
+  overflow-x:auto;
+  scrollbar-width:none;
+}
+#quickLens::-webkit-scrollbar{display:none}
+#quickLens[hidden]{display:none}
+#quickLens button{
+  min-width:34px;
+  height:30px;
+  padding:0 9px;
+  border:0;
+  border-radius:99px;
+  background:transparent;
+  color:rgba(255,255,255,.82);
+  font-size:11px;
+  font-weight:700;
+  backdrop-filter:none;
+  -webkit-backdrop-filter:none;
+  letter-spacing:-.01em;
+}
+#quickLens button[aria-pressed=true]{
+  background:rgba(255,255,255,.18);
+  color:var(--accent);
+  font-weight:800;
+  transform:scale(1.04);
+}
+body.rec #quickLens{pointer-events:none;opacity:.4}
 
 #compareBtn{
   position:absolute;
   touch-action:none;
-  bottom:10px;
-  right:10px;
+  bottom:12px;
+  right:12px;
   z-index:3;
   font-size:11px;
-  padding:4px 10px;
-  border-radius:10px;
-  background:rgba(0,0,0,.62);
+  font-weight:600;
+  padding:5px 11px;
+  border-radius:99px;
+  background:rgba(14,14,17,.62);
   color:#fff;
-  border:1px solid rgba(255,255,255,.18);
-  backdrop-filter:blur(6px);
+  border:0.5px solid rgba(255,255,255,.18);
+  backdrop-filter:blur(16px);
+  -webkit-backdrop-filter:blur(16px);
 }
-#compareBtn[aria-pressed=true]{background:var(--accent);color:#171104;border-color:transparent}
+#compareBtn[aria-pressed=true]{background:var(--accent);color:#041521;border-color:transparent}
 
 #count{
   position:absolute;
-  font-size:96px;
-  font-weight:900;
+  font-size:102px;
+  font-weight:800;
   color:#fff;
-  text-shadow:0 6px 32px rgba(0,0,0,.9);
+  text-shadow:0 8px 40px rgba(0,0,0,.85);
   pointer-events:none;
   z-index:4;
 }
 #note{
   position:absolute;
-  bottom:12px;
+  top:52px;
   left:50%;
   transform:translateX(-50%);
-  max-width:85%;
-  background:rgba(15,15,20,.88);
+  max-width:86%;
+  background:rgba(24,24,28,.86);
   color:#fff;
-  border:1px solid rgba(255,255,255,.14);
-  padding:5px 14px;
+  border:0.5px solid rgba(255,255,255,.16);
+  padding:6px 14px;
   border-radius:99px;
-  font-size:12px;
+  font-size:11.5px;
+  font-weight:500;
   text-align:center;
-  backdrop-filter:blur(8px);
-  z-index:4;
+  backdrop-filter:blur(20px) saturate(180%);
+  -webkit-backdrop-filter:blur(20px) saturate(180%);
+  z-index:5;
   pointer-events:none;
-  transition:opacity .2s;
+  transition:opacity .22s var(--ease);
+  box-shadow:0 8px 24px rgba(0,0,0,.45);
 }
 #note:empty{opacity:0;pointer-events:none}
 #flash-fx{
@@ -257,41 +365,58 @@ body.rec #meter.active{display:block}
   z-index:6;
   transition:opacity .18s ease-out;
 }
-#flash-fx.pop{opacity:.92;transition:none}
+#flash-fx.pop{opacity:.9;transition:none}
 
-/* Empty/Start Overlay */
+/* Start Overlay — Clean Apple Sheet */
 #start{
   position:relative;
   z-index:3;
   text-align:center;
-  padding:22px 24px;
+  padding:28px 24px 24px;
   max-width:340px;
-  background:rgba(16,16,22,.82);
-  border:1px solid var(--line);
-  border-radius:20px;
-  backdrop-filter:blur(12px);
+  background:rgba(20,20,24,.78);
+  border:0.5px solid rgba(255,255,255,.14);
+  border-radius:28px;
+  backdrop-filter:blur(28px) saturate(180%);
+  -webkit-backdrop-filter:blur(28px) saturate(180%);
+  box-shadow:0 24px 64px rgba(0,0,0,.65);
 }
-#start h1{margin:0 0 6px;font-size:18px;font-weight:900;color:var(--ink);letter-spacing:-.01em}
-#start p{margin:0 0 14px;font-size:12.5px;color:var(--dim);line-height:1.6}
-#start .actions{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+#start .app-mark{
+  width:52px;
+  height:52px;
+  margin:0 auto 14px;
+  border-radius:15px;
+  background:linear-gradient(145deg,#2c2c30,#0f0f12);
+  border:0.5px solid rgba(255,255,255,.18);
+  display:grid;
+  place-items:center;
+  box-shadow:0 10px 24px rgba(0,0,0,.5);
+}
+#start .app-mark svg{width:28px;height:28px;stroke:var(--accent);fill:none;stroke-width:1.7}
+#start h1{margin:0 0 6px;font-size:21px;font-weight:800;color:var(--ink);letter-spacing:-.02em}
+#start p{margin:0 0 18px;font-size:12.5px;color:var(--dim);line-height:1.65}
+#start .actions{display:flex;flex-direction:column;gap:8px;justify-content:center}
+#start .actions button{width:100%}
 
 /* Control Dock */
 .dock{
   flex:none;
   background:var(--surface);
-  border-top:1px solid var(--line);
+  border-top:0.5px solid var(--line-soft);
   margin-top:8px;
-  border-radius:22px 22px 0 0;
+  border-radius:26px 26px 0 0;
   display:flex;
   flex-direction:column;
+  backdrop-filter:blur(24px) saturate(180%);
+  -webkit-backdrop-filter:blur(24px) saturate(180%);
 }
 .panel{
-  min-height:104px;
+  min-height:106px;
   display:flex;
   flex-direction:column;
   justify-content:center;
-  gap:6px;
-  padding:8px 10px 4px;
+  gap:7px;
+  padding:10px 12px 4px;
 }
 .panel[hidden]{display:none}
 .row{
@@ -304,87 +429,110 @@ body.rec #meter.active{display:block}
 }
 .row::-webkit-scrollbar{display:none}
 .row.center{justify-content:safe center}
-.cats button{font-size:11px;padding:4px 10px;border-radius:99px}
+.cats button{font-size:11px;padding:4px 11px;border-radius:99px;background:rgba(255,255,255,.04)}
 .looks-strip button{
-  padding:5px 10px;
-  border-radius:11px;
+  padding:6px 12px;
+  border-radius:14px;
   font-size:11.5px;
+  font-weight:500;
   display:inline-flex;
   align-items:center;
-  gap:6px;
+  gap:7px;
+  background:rgba(255,255,255,.05);
 }
+.looks-strip button[aria-pressed=true]{background:rgba(90,200,250,.15);border-color:var(--accent-line);color:var(--accent);font-weight:700}
 .looks-strip .swatch{
-  width:10px;
-  height:10px;
+  width:11px;
+  height:11px;
   border-radius:50%;
-  border:1px solid rgba(255,255,255,.35);
+  border:0.5px solid rgba(255,255,255,.4);
   flex:none;
+  box-shadow:inset 0 1px 2px rgba(0,0,0,.35);
 }
+
+/* Detailed Lens Cards in Lens Tab */
+.lens-chip{
+  display:inline-flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:1px;
+  padding:7px 12px;
+  border-radius:14px;
+  min-width:86px;
+  line-height:1.25;
+}
+.lens-chip b{font-size:12px;font-weight:700;color:inherit}
+.lens-chip small{font-size:9.5px;color:var(--dim);direction:ltr}
+.lens-chip[aria-pressed=true] small{color:rgba(125,211,252,.92)}
 body.rec #lens-panel{pointer-events:none;opacity:.35}
 
 /* Dial Slider */
 #dial{
   display:grid;
-  grid-template-columns:5.8em 1fr 3.6em auto;
+  grid-template-columns:5.8em 1fr 3.2em auto;
   align-items:center;
-  gap:8px;
+  gap:10px;
   padding:0 4px;
 }
-#dial-name{font-size:12px;font-weight:700;color:var(--ink)}
+#dial-name{font-size:12px;font-weight:600;color:var(--ink)}
 #dial-val{direction:ltr;text-align:center;font-variant-numeric:tabular-nums;font-size:12px;color:var(--accent);font-weight:700}
 input[type=range]{
   -webkit-appearance:none;
   appearance:none;
   width:100%;
-  height:5px;
+  height:4px;
   border-radius:99px;
-  background:rgba(255,255,255,.16);
+  background:rgba(255,255,255,.2);
   outline:none;
   direction:ltr;
 }
 input[type=range]::-webkit-slider-thumb{
   -webkit-appearance:none;
   appearance:none;
-  width:18px;
-  height:18px;
+  width:20px;
+  height:20px;
   border-radius:50%;
-  background:var(--accent);
-  border:2px solid #141418;
-  box-shadow:0 0 10px rgba(245,165,36,.5);
+  background:#fff;
+  border:0.5px solid rgba(0,0,0,.15);
+  box-shadow:0 2px 8px rgba(0,0,0,.55);
   cursor:pointer;
 }
 input[type=range]::-moz-range-thumb{
-  width:18px;
-  height:18px;
+  width:20px;
+  height:20px;
   border-radius:50%;
-  background:var(--accent);
-  border:2px solid #141418;
+  background:#fff;
+  border:0.5px solid rgba(0,0,0,.15);
+  box-shadow:0 2px 8px rgba(0,0,0,.55);
   cursor:pointer;
 }
 .polaroid-caption{
-  background:rgba(255,255,255,.06);
-  border:1px solid var(--line);
-  border-radius:10px;
+  background:rgba(255,255,255,.07);
+  border:0.5px solid var(--line);
+  border-radius:12px;
   color:var(--ink);
-  padding:5px 10px;
+  padding:6px 12px;
   font-size:12px;
-  width:180px;
-  max-width:45vw;
+  width:190px;
+  max-width:48vw;
+  outline:none;
 }
+.polaroid-caption:focus{border-color:var(--accent-line)}
 .polaroid-caption::placeholder{color:var(--dim)}
 
-/* Shutter Deck */
+/* Signature Apple Shutter Deck */
 #shoot{
   display:grid;
   grid-template-columns:1fr auto 1fr;
   align-items:center;
-  padding:6px 18px 8px;
-  gap:10px;
+  padding:8px 20px 10px;
+  gap:12px;
 }
 .mode-switch{
   display:inline-flex;
-  background:rgba(255,255,255,.05);
-  border:1px solid var(--line);
+  background:rgba(255,255,255,.07);
+  border:0.5px solid var(--line-soft);
   border-radius:99px;
   padding:3px;
   justify-self:start;
@@ -393,108 +541,128 @@ input[type=range]::-moz-range-thumb{
   border:0;
   background:none;
   border-radius:99px;
-  padding:4px 11px;
+  padding:5px 12px;
   font-size:11.5px;
+  font-weight:600;
+  backdrop-filter:none;
+  -webkit-backdrop-filter:none;
 }
-.mode-switch button[aria-pressed=true]{background:var(--panel-2);color:var(--ink)}
-body.video .mode-switch #mv{color:#ff6b6b}
+.mode-switch button[aria-pressed=true]{background:rgba(255,255,255,.16);color:#fff}
+body.video .mode-switch #mv[aria-pressed=true]{color:var(--red)}
 
 #go{
-  width:68px;
-  height:68px;
+  width:72px;
+  height:72px;
   border-radius:50%;
-  border:3px solid rgba(255,255,255,.85);
-  padding:5px;
+  border:3.5px solid #f5f5f7;
+  padding:4.5px;
   background:transparent;
-  box-shadow:0 0 24px rgba(0,0,0,.6);
+  box-shadow:0 4px 28px rgba(0,0,0,.65);
+  backdrop-filter:none;
+  -webkit-backdrop-filter:none;
 }
-body.video #go{border-color:rgba(239,68,68,.9)}
+#go:active:not(:disabled){transform:scale(.92)}
+body.video #go{border-color:rgba(255,255,255,.92)}
 #go i{
   display:block;
   width:100%;
   height:100%;
   border-radius:50%;
-  background:#f5f5f7;
-  transition:transform .16s,border-radius .16s,background .16s;
+  background:#ffffff;
+  transition:transform .2s var(--ease),border-radius .2s var(--ease),background .2s var(--ease);
 }
 body.video #go i{background:var(--red)}
-body.rec #go i{border-radius:8px;transform:scale(.52)}
+body.rec #go i{border-radius:10px;transform:scale(.48)}
 
 .thumb-wrap{justify-self:end;display:flex;align-items:center;gap:6px}
 #lastThumb{
-  width:46px;
-  height:46px;
+  width:48px;
+  height:48px;
   border-radius:12px;
   padding:0;
   overflow:hidden;
-  border:1px solid var(--line);
+  border:1px solid rgba(255,255,255,.22);
   background:#0a0a0d;
   position:relative;
+  box-shadow:0 4px 16px rgba(0,0,0,.5);
 }
 #lastThumb img,#lastThumb video{width:100%;height:100%;object-fit:cover;display:block}
 #lastThumb .count-pill{
   position:absolute;
-  top:2px;
-  right:2px;
+  top:3px;
+  right:3px;
   background:var(--accent);
-  color:#171104;
+  color:#041521;
   font-size:9px;
-  font-weight:900;
-  padding:0 4px;
+  font-weight:800;
+  padding:0 4.5px;
   border-radius:99px;
-  line-height:1.4;
+  line-height:1.45;
 }
 
-/* Bottom Tab Nav */
+/* Bottom Tab Navigation */
 nav{
   display:grid;
   grid-template-columns:repeat(6,1fr);
   gap:2px;
-  padding:6px 8px 8px;
+  padding:6px 6px 8px;
   background:var(--panel);
-  border-top:1px solid var(--line);
+  border-top:0.5px solid var(--line-soft);
 }
 nav button{
   flex-direction:column;
-  gap:2px;
+  gap:3px;
   padding:6px 2px;
   border:0;
   background:none;
-  border-radius:12px;
+  border-radius:14px;
   font-size:10px;
+  font-weight:500;
   color:var(--dim);
+  backdrop-filter:none;
+  -webkit-backdrop-filter:none;
 }
-nav button svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-nav button[aria-pressed=true]{color:var(--accent);background:var(--accent-soft)}
+nav button svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+nav button[aria-pressed=true]{color:var(--accent);background:var(--accent-soft);font-weight:700}
 
 /* Modals (Result & Session Gallery) */
 .modal{
   position:fixed;
   inset:0;
-  background:rgba(7,7,10,.92);
-  backdrop-filter:blur(12px);
+  background:rgba(0,0,0,.88);
+  backdrop-filter:blur(28px) saturate(160%);
+  -webkit-backdrop-filter:blur(28px) saturate(160%);
   display:none;
   flex-direction:column;
   align-items:center;
   justify-content:center;
   gap:14px;
-  padding:calc(var(--safe-t) + 16px) 16px calc(var(--safe-b) + 16px);
+  padding:calc(var(--safe-t) + 18px) 16px calc(var(--safe-b) + 18px);
   z-index:20;
 }
 .modal.open{display:flex}
 .modal img,.modal video{
   max-width:100%;
-  max-height:66vh;
-  border-radius:14px;
-  border:1px solid var(--line);
-  box-shadow:0 18px 60px rgba(0,0,0,.7);
+  max-height:62vh;
+  border-radius:18px;
+  border:0.5px solid rgba(255,255,255,.16);
+  box-shadow:0 24px 70px rgba(0,0,0,.8);
   background:#000;
 }
 .modal .modal-actions{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
-.modal .meta{font-size:11.5px;color:var(--dim);direction:ltr}
+.modal .meta{font-size:11.5px;color:var(--dim);direction:ltr;font-weight:500}
+.modal .save-status{
+  font-size:12px;
+  font-weight:600;
+  color:var(--accent);
+  min-height:18px;
+  text-align:center;
+}
+.modal .save-status.ok{color:var(--green)}
+.modal .save-status.err{color:var(--red)}
 .gallery-grid{
   display:grid;
-  grid-template-columns:repeat(auto-fill,minmax(120px,1fr));
+  grid-template-columns:repeat(auto-fill,minmax(112px,1fr));
   gap:10px;
   width:100%;
   max-width:680px;
@@ -504,9 +672,9 @@ nav button[aria-pressed=true]{color:var(--accent);background:var(--accent-soft)}
 }
 .g-item{
   position:relative;
-  border-radius:12px;
+  border-radius:14px;
   overflow:hidden;
-  border:1px solid var(--line);
+  border:0.5px solid rgba(255,255,255,.14);
   aspect-ratio:1/1;
   background:#0e0e12;
   cursor:pointer;
@@ -514,27 +682,30 @@ nav button[aria-pressed=true]{color:var(--accent);background:var(--accent-soft)}
 .g-item img,.g-item video{width:100%;height:100%;object-fit:cover;border:0;border-radius:0;max-height:none;box-shadow:none}
 .g-item span{
   position:absolute;
-  bottom:4px;
-  left:4px;
+  bottom:5px;
+  left:5px;
   font-size:9.5px;
-  background:rgba(0,0,0,.7);
+  font-weight:600;
+  background:rgba(0,0,0,.68);
   color:#fff;
-  padding:1px 6px;
-  border-radius:6px;
+  padding:2px 7px;
+  border-radius:99px;
+  backdrop-filter:blur(8px);
 }
 
-/* Fullscreen mode */
+/* Fullscreen mode — True edge-to-edge viewfinder */
 body.full main{max-width:none;border:0}
 body.full #stage{position:fixed;inset:0;margin:0;border-radius:0;border:0;z-index:1}
-body.full .topbar{position:fixed;top:var(--safe-t);left:0;right:0;z-index:5;background:linear-gradient(180deg,rgba(0,0,0,.7),transparent)}
-body.full .dock{position:fixed;bottom:var(--safe-b);left:0;right:0;z-index:5;background:rgba(12,12,16,.72);backdrop-filter:blur(12px);border-top-color:rgba(255,255,255,.12)}
+body.full .topbar{position:fixed;top:var(--safe-t);left:0;right:0;z-index:6;background:linear-gradient(180deg,rgba(0,0,0,.72),transparent);padding-bottom:16px}
+body.full .dock{position:fixed;bottom:var(--safe-b);left:0;right:0;z-index:6;background:linear-gradient(0deg,rgba(0,0,0,.78),rgba(0,0,0,.22) 70%,transparent);border-top:0;backdrop-filter:none;-webkit-backdrop-filter:none;border-radius:0}
+body.full .panel,body.full nav{display:none!important}
+body.full #shoot{padding:12px 22px 16px}
+body.full #quickLens{bottom:108px}
+body.full #compareBtn{bottom:108px}
 body.full #hud-tl{top:calc(var(--safe-t) + 56px)}
 body.full #hud-tr{top:calc(var(--safe-t) + 56px)}
 #white{position:fixed;inset:0;background:#fff;display:none;z-index:30}
 </style>
-<link rel="manifest" href="manifest.json">
-<link rel="icon" href="icon-192.png" sizes="192x192">
-<link rel="apple-touch-icon" href="icon-192.png">
 </head>
 <body>
 <main>
@@ -549,7 +720,7 @@ body.full #hud-tr{top:calc(var(--safe-t) + 56px)}
     <div class="group">
       <button id="langBtn" class="icon-btn" title="Language">EN</button>
       <button id="flip" class="icon-btn" title="Flip camera">⟲</button>
-      <button id="fs" class="icon-btn" aria-pressed="false" title="Fullscreen">⛶</button>
+      <button id="fs" class="icon-btn" aria-pressed="false" title="Fullscreen">⛶ <span data-i18n="fullscreen">تمام‌صفحه</span></button>
     </div>
   </header>
 
@@ -572,14 +743,16 @@ body.full #hud-tr{top:calc(var(--safe-t) + 56px)}
       <span id="bLut" class="badge amber" hidden>LUT</span>
     </div>
 
+    <div id="quickLens" hidden aria-label="Quick lens switcher"></div>
     <button id="compareBtn" aria-pressed="false" hidden data-i18n="compare">مقایسه قبل</button>
 
     <div id="start">
+      <div class="app-mark"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none"/></svg></div>
       <h1 data-i18n="title">Darkroom Pro</h1>
       <p id="msg" role="status" data-i18n="welcome">برای عکاسی و فیلمبرداری سینمایی دوربین را فعال کنید یا با یکی از تصاویر نمونه تمامی فیلترها و ابزارها را تست کنید.</p>
       <div class="actions">
         <button class="primary" id="open" data-i18n="startCam">شروع دوربین</button>
-        <button id="tryDemo" data-i18n="demoBtn">حالت نمونه (بدون دوربین)</button>
+        <button class="secondary-cta" id="tryDemo" data-i18n="demoBtn">حالت نمونه (بدون دوربین)</button>
       </div>
     </div>
 
@@ -613,7 +786,11 @@ body.full #hud-tr{top:calc(var(--safe-t) + 56px)}
 
     <!-- Panel 2: Lens & Ratio -->
     <div class="panel" data-panel="2" id="lens-panel" hidden>
-      <div class="row center" id="lens" dir="ltr"></div>
+      <div class="row center" id="lens"></div>
+      <div class="row center" style="gap:6px">
+        <button id="exactLens" aria-pressed="true" data-i18n="exactLens">قفل دقیق لنز</button>
+        <button id="renameLensBtn" data-i18n="renameLens">تغییر نام لنز</button>
+      </div>
       <div class="row center" id="ratios"></div>
       <div class="row center" id="manual" dir="ltr"></div>
       <input id="mrange" type="range" hidden>
@@ -723,6 +900,8 @@ body.full #hud-tr{top:calc(var(--safe-t) + 56px)}
       startCam: "شروع دوربین",
       demoBtn: "حالت نمونه (بدون دوربین)",
       flash: "فلش",
+      fullscreen: "تمام‌صفحه",
+      exitFull: "خروج",
       flashFx: "افکت فلاش", savePreset: "ذخیره پریست", loadPreset: "پریست من", presetSaved: "پریست ذخیره شد.", noPreset: "هنوز پریستی ذخیره نشده.", lowRes: "عکس با وضوح پیش‌نمایش ثبت شد.", noFocus: "فوکوس لمسی روی این لنز در دسترس نیست.", focused: "فوکوس تنظیم شد.", noManual: "این تنظیم اعمال نشد.", notKept: "در حافظه‌ی مرورگر ذخیره نشد؛ فایل را ذخیره کنید.", sure: "برای حذف دائمی دوباره بزنید",
       compare: "مقایسه قبل",
       importLut: "افزودن LUT (.cube)",
@@ -748,10 +927,18 @@ body.full #hud-tr{top:calc(var(--safe-t) + 56px)}
       sessionGallery: "گالری",
       clearAll: "پاک کردن همه",
       close: "بستن",
-      save: "ذخیره فایل",
+      save: "ذخیره در گوشی",
+      shareSave: "گالری / اشتراک",
+      saving: "در حال ذخیره...",
       delete: "حذف",
-      saved: "ذخیره شروع شد.",
-      saveErr: "ذخیره انجام نشد؛ روی تصویر نگه دارید تا ذخیره شود.",
+      saved: "ذخیره شد.",
+      savedTo: "ذخیره شد در: ",
+      saveErr: "ذخیره مستقیم انجام نشد؛ دکمه «گالری / اشتراک» را بزنید.",
+      exactLens: "قفل دقیق لنز",
+      renameLens: "تغییر نام لنز",
+      lensRenamed: "نام لنز ذخیره شد.",
+      lensRenamePrompt: "نام جدید برای این لنز:",
+      shareDone: "آماده ذخیره در گالری.",
       camDenied: "دسترسی به دوربین در این محیط در دسترس نیست. می‌توانید روی «حالت نمونه» بزنید یا در مرورگر Chrome/Safari باز کنید.",
       noCamApi: "این مرورگر از API دوربین پشتیبانی نمی‌کند. از حالت نمونه یا آپلود عکس استفاده کنید.",
       insecureCtx: "مرورگر روی آدرس محلی (content:// یا file://) اجازهٔ دوربین زنده نمی‌دهد. فایل را با HTTPS یا localhost باز کنید، یا از «دوربین گوشی» در تب منابع استفاده کنید.",
@@ -795,6 +982,8 @@ body.full #hud-tr{top:calc(var(--safe-t) + 56px)}
       startCam: "Start camera",
       demoBtn: "Demo scene (no camera)",
       flash: "Flash",
+      fullscreen: "Full",
+      exitFull: "Exit",
       flashFx: "Flash effect", savePreset: "Save preset", loadPreset: "My preset", presetSaved: "Preset saved.", noPreset: "No preset saved yet.", lowRes: "Captured at preview resolution.", noFocus: "Tap focus is not available on this lens.", focused: "Focus set.", noManual: "Setting not applied.", notKept: "Not kept in browser storage; save the file.", sure: "Tap again to delete for good",
       compare: "Compare",
       importLut: "Import LUT (.cube)",
@@ -820,10 +1009,18 @@ body.full #hud-tr{top:calc(var(--safe-t) + 56px)}
       sessionGallery: "Gallery",
       clearAll: "Clear all",
       close: "Close",
-      save: "Save file",
+      save: "Save to device",
+      shareSave: "Gallery / Share",
+      saving: "Saving...",
       delete: "Delete",
-      saved: "Download started.",
-      saveErr: "Could not save. Long-press the image instead.",
+      saved: "Saved.",
+      savedTo: "Saved to: ",
+      saveErr: "Direct save failed. Tap Gallery / Share instead.",
+      exactLens: "Exact lens lock",
+      renameLens: "Rename lens",
+      lensRenamed: "Lens name saved.",
+      lensRenamePrompt: "New name for this lens:",
+      shareDone: "Ready to save to Gallery.",
       camDenied: "Camera unavailable here. Try Demo scene or open in Chrome/Safari with camera permission.",
       noCamApi: "This browser does not support camera access. Use Demo scene or upload a photo.",
       insecureCtx: "Chrome blocks live camera on content:// or file:// URLs. Host this file over HTTPS or localhost, or tap Phone camera in Sources.",
@@ -1562,7 +1759,7 @@ body.full #hud-tr{top:calc(var(--safe-t) + 56px)}
     const vc = {
       width: { ideal: cap > 1920 ? 3840 : 1920 },
       height: { ideal: cap > 1920 ? 2160 : 1080 },
-      ...(lensId ? { deviceId: { exact: lensId } } : { facingMode: facing })
+      ...(lensId ? { deviceId: { exact: lensId } } : { facingMode: { ideal: facing } })
     };
     try {
       try {
@@ -1615,36 +1812,150 @@ body.full #hud-tr{top:calc(var(--safe-t) + 56px)}
     }
   }
 
+  // ---------- Smart Lens Naming (Tailored for Samsung Galaxy S23 Ultra) ----------
+  let detectedLenses = [];
+  let customLensNames = {};
+  try { customLensNames = JSON.parse(localStorage.getItem("darkroom-lens-names") || "{}"); } catch (_) {}
+
+  function detectPhoneProfile() {
+    const ua = navigator.userAgent || "";
+    if (/SM-S918/i.test(ua)) return "s23u";
+    if (/SM-S928/i.test(ua)) return "s24u";
+    if (/SM-S938/i.test(ua)) return "s25u";
+    if (/SM-S9[123][16]/i.test(ua)) return "s_series";
+    if (/iPhone/i.test(ua)) return "iphone";
+    if (/Pixel/i.test(ua)) return "pixel";
+    return "generic";
+  }
+
+  function classifyS23Lens(device, idx, total) {
+    const lbl = (device.label || "").toLowerCase();
+    const isFront = /front|user|selfie/.test(lbl) || (lbl.includes("camera2 1") && lbl.includes("facing front"));
+    const camMatch = lbl.match(/camera2?\s*(\d+)/);
+    const camNum = camMatch ? Number(camMatch[1]) : null;
+
+    if (customLensNames[device.deviceId]) {
+      const cname = customLensNames[device.deviceId];
+      const badge = cname.match(/(0\.6|1|2|3|5|10)[×x]/) ? cname.match(/(0\.6|1|2|3|5|10)[×x]/)[1] + "×" : (isFront ? "سلفی" : "L" + (idx + 1));
+      return { name: cname, short: badge, spec: isFront ? "Front" : "Custom", isFront, isMain: badge === "1×", order: isFront ? 90 : idx };
+    }
+
+    // Explicit keyword matches
+    if (/ultra[-\s]?wide|0\.6|13\s?mm|12\s?mm/.test(lbl)) {
+      return { name: lang === "fa" ? "0.6× فوق‌عریض" : "0.6× Ultra-Wide", short: "0.6×", spec: "13mm · f/2.2", isFront: false, isMain: false, order: 1 };
+    }
+    if (/periscope|10\s?x|230\s?mm|240\s?mm/.test(lbl)) {
+      return { name: lang === "fa" ? "10× پریسکوپ" : "10× Periscope", short: "10×", spec: "230mm · f/4.9", isFront: false, isMain: false, order: 4 };
+    }
+    if (/tele|3\s?x|70\s?mm|69\s?mm/.test(lbl)) {
+      return { name: lang === "fa" ? "3× تله‌فوتو" : "3× Telephoto", short: "3×", spec: "70mm · f/2.4", isFront: false, isMain: false, order: 3 };
+    }
+    if (isFront) {
+      return { name: lang === "fa" ? "سلفی" : "Selfie", short: "سلفی", spec: "26mm · f/2.2", isFront: true, isMain: false, order: 99 };
+    }
+
+    // Standard Samsung Galaxy S23 Ultra Camera2 ID mapping:
+    // 0 = Wide 1x (23mm 200MP), 1 = Front Selfie, 2 = Ultra-Wide 0.6x (13mm), 3 = Telephoto 3x (70mm), 4 = Periscope 10x (230mm)
+    const s23Map = {
+      0: { name: lang === "fa" ? "1× اصلی" : "1× Wide", short: "1×", spec: "23mm · f/1.7", isFront: false, isMain: true, order: 2 },
+      2: { name: lang === "fa" ? "0.6× فوق‌عریض" : "0.6× Ultra-Wide", short: "0.6×", spec: "13mm · f/2.2", isFront: false, isMain: false, order: 1 },
+      3: { name: lang === "fa" ? "3× تله‌فوتو" : "3× Telephoto", short: "3×", spec: "70mm · f/2.4", isFront: false, isMain: false, order: 3 },
+      4: { name: lang === "fa" ? "10× پریسکوپ" : "10× Periscope", short: "10×", spec: "230mm · f/4.9", isFront: false, isMain: false, order: 4 },
+    };
+    if (camNum !== null && s23Map[camNum]) return s23Map[camNum];
+
+    // Auto-detect phone profile from User-Agent + number of cameras
+    const profile = detectPhoneProfile();
+    const isUltra10x = profile === "s23u";
+    const isUltra5x = profile === "s24u" || profile === "s25u";
+    const rearFallbacks = isUltra5x ? [
+      { name: lang === "fa" ? "1× اصلی" : "1× Wide", short: "1×", spec: "23mm · f/1.7", isFront: false, isMain: true, order: 2 },
+      { name: lang === "fa" ? "0.6× فوق‌عریض" : "0.6× Ultra-Wide", short: "0.6×", spec: "13mm · f/2.2", isFront: false, isMain: false, order: 1 },
+      { name: lang === "fa" ? "3× تله‌فوتو" : "3× Telephoto", short: "3×", spec: "67mm · f/2.4", isFront: false, isMain: false, order: 3 },
+      { name: lang === "fa" ? "5× پریسکوپ" : "5× Periscope", short: "5×", spec: "111mm · f/3.4", isFront: false, isMain: false, order: 4 },
+    ] : isUltra10x ? [
+      { name: lang === "fa" ? "1× اصلی" : "1× Wide", short: "1×", spec: "23mm · f/1.7", isFront: false, isMain: true, order: 2 },
+      { name: lang === "fa" ? "0.6× فوق‌عریض" : "0.6× Ultra-Wide", short: "0.6×", spec: "13mm · f/2.2", isFront: false, isMain: false, order: 1 },
+      { name: lang === "fa" ? "3× تله‌فوتو" : "3× Telephoto", short: "3×", spec: "70mm · f/2.4", isFront: false, isMain: false, order: 3 },
+      { name: lang === "fa" ? "10× پریسکوپ" : "10× Periscope", short: "10×", spec: "230mm · f/4.9", isFront: false, isMain: false, order: 4 },
+    ] : total >= 5 ? [
+      { name: lang === "fa" ? "1× اصلی" : "1× Wide", short: "1×", spec: "Main", isFront: false, isMain: true, order: 2 },
+      { name: lang === "fa" ? "0.6× فوق‌عریض" : "0.6× Ultra-Wide", short: "0.6×", spec: "Ultra-Wide", isFront: false, isMain: false, order: 1 },
+      { name: lang === "fa" ? "تله‌فوتو" : "Telephoto", short: "3×", spec: "Tele", isFront: false, isMain: false, order: 3 },
+      { name: lang === "fa" ? "پریسکوپ / زوم" : "Periscope", short: "Zoom", spec: "Long Tele", isFront: false, isMain: false, order: 4 },
+    ] : [
+      { name: lang === "fa" ? "1× اصلی" : "1× Wide", short: "1×", spec: "Main", isFront: false, isMain: true, order: 2 },
+      { name: lang === "fa" ? "0.6× فوق‌عریض" : "0.6× Ultra-Wide", short: "0.6×", spec: "Ultra-Wide", isFront: false, isMain: false, order: 1 },
+      { name: lang === "fa" ? "تله‌فوتو" : "Telephoto", short: "Tele", spec: "Zoom", isFront: false, isMain: false, order: 3 },
+    ];
+    if (idx < rearFallbacks.length) return rearFallbacks[idx];
+    return {
+      name: (lang === "fa" ? "لنز " : "Lens ") + (idx + 1),
+      short: "L" + (idx + 1),
+      spec: total > 5 ? "Extra" : "Back",
+      isFront: false,
+      isMain: false,
+      order: 10 + idx
+    };
+  }
+
+  function activeLensMeta() {
+    const tr = stream && stream.getVideoTracks()[0];
+    const activeId = lensId || (tr && tr.getSettings().deviceId);
+    return detectedLenses.find(l => l.device.deviceId === activeId) || null;
+  }
+
+  function switchToLens(meta) {
+    lensId = meta.device.deviceId;
+    facing = meta.isFront ? "user" : "environment";
+    // Reset digital zoom when switching optical lenses
+    V.zoom = 100;
+    if (activeDial === DIALS.findIndex(d => d[0] === "zoom")) selectDial(activeDial);
+    note(meta.name + (meta.spec ? " · " + meta.spec : ""), 1800);
+    openCamera();
+  }
+
   async function loadLenses() {
     const devs = (await navigator.mediaDevices.enumerateDevices()).filter(d => d.kind === "videoinput");
     const tr = stream && stream.getVideoTracks()[0];
     const activeId = tr && tr.getSettings().deviceId;
+    detectedLenses = devs
+      .map((device, idx) => ({ device, ...classifyS23Lens(device, idx, devs.length) }))
+      .sort((a, b) => a.order - b.order);
+
     const box = $("lens");
+    const quick = $("quickLens");
     box.replaceChildren();
-    devs.forEach((d, i) => {
-      const isFront = /front/i.test(d.label);
+    quick.replaceChildren();
+
+    detectedLenses.forEach(meta => {
+      const isActive = meta.device.deviceId === activeId || (lensId && meta.device.deviceId === lensId);
+
+      // Detailed chip in Lens tab
       const b = document.createElement("button");
-      b.textContent = (isFront ? "Front " : "Lens ") + (i + 1);
-      press(b, d.deviceId === activeId);
-      b.onclick = () => {
-        lensId = d.deviceId;
-        facing = isFront ? "user" : "environment";
-        openCamera();
-      };
+      b.className = "lens-chip";
+      const title = document.createElement("b");
+      title.textContent = meta.name;
+      const spec = document.createElement("small");
+      spec.textContent = meta.spec;
+      b.append(title, spec);
+      press(b, isActive);
+      b.onclick = () => switchToLens(meta);
       box.append(b);
+
+      // Apple-style floating pill in viewfinder (rear lenses first; selfie via Flip or tab)
+      if (!meta.isFront || detectedLenses.length <= 2) {
+        const qb = document.createElement("button");
+        qb.textContent = meta.short;
+        qb.title = meta.name;
+        press(qb, isActive);
+        qb.onclick = () => switchToLens(meta);
+        quick.append(qb);
+      }
     });
+    quick.hidden = !isCam || quick.children.length < 2;
+
     if (tr) renderManual(tr);
-    const z = tr && tr.getCapabilities && tr.getCapabilities().zoom;
-    if (z) {
-      [0.6, 1, 2, 3, 5, 10]
-        .filter(n => n >= z.min && n <= z.max)
-        .forEach(n => {
-          const b = document.createElement("button");
-          b.textContent = n + "×";
-          b.onclick = () => tr.applyConstraints({ advanced: [{ zoom: n }] }).catch(() => note("Zoom not supported on this lens."));
-          box.append(b);
-        });
-    }
   }
 
   function renderManual(tr) {
@@ -1800,27 +2111,125 @@ body.full #hud-tr{top:calc(var(--safe-t) + 56px)}
     const actions = document.createElement("div");
     actions.className = "modal-actions";
     const statusP = document.createElement("div");
-    statusP.style.fontSize = "12px";
-    statusP.style.color = "var(--accent)";
+    statusP.className = "save-status";
+
+    const blobToBase64 = blob => new Promise((resolve, reject) => {
+      const r = new FileReader();
+      r.onload = () => {
+        const res = String(r.result || "");
+        const idx = res.indexOf(",");
+        resolve(idx >= 0 ? res.slice(idx + 1) : res);
+      };
+      r.onerror = () => reject(r.error || new Error("read failed"));
+      r.readAsDataURL(blob);
+    });
+
+    const saveName = `DarkroomPro-${Date.now()}.${item.ext}`;
+    const capPlugins = (window.Capacitor && window.Capacitor.Plugins) || {};
+    const fsPlugin = capPlugins.Filesystem;
+    const sharePlugin = capPlugins.Share;
 
     const saveBtn = document.createElement("button");
     saveBtn.className = "primary";
     saveBtn.textContent = t("save");
     saveBtn.onclick = async () => {
+      saveBtn.disabled = true;
+      statusP.className = "save-status";
+      statusP.textContent = t("saving");
       try {
-        const name = `darkroom-${Date.now()}.${item.ext}`;
-        const d = await dl;
-        if (d) await d.save({ filename: name, data: item.blob });
-        else {
-          const a = document.createElement("a");
-          a.href = item.url;
-          a.download = name;
-          document.body.appendChild(a);
-          a.click();
-          a.remove();
+        // 1. Native Capacitor Android Filesystem (APK) — reliable on Android 9–15
+        if (fsPlugin && typeof fsPlugin.writeFile === "function") {
+          const b64 = await blobToBase64(item.blob);
+          const relPath = `Darkroom Pro/${saveName}`;
+          try {
+            await fsPlugin.writeFile({
+              path: relPath,
+              data: b64,
+              directory: "DOCUMENTS",
+              recursive: true
+            });
+            statusP.className = "save-status ok";
+            statusP.textContent = "✓ " + t("savedTo") + "Documents/" + relPath;
+            return;
+          } catch (_) {
+            await fsPlugin.writeFile({
+              path: relPath,
+              data: b64,
+              directory: "DATA",
+              recursive: true
+            });
+            statusP.className = "save-status ok";
+            statusP.textContent = "✓ " + t("saved");
+            return;
+          }
         }
-        statusP.textContent = t("saved");
+        // 2. Host download bridge if available
+        const d = await dl;
+        if (d) {
+          await d.save({ filename: saveName, data: item.blob });
+          statusP.className = "save-status ok";
+          statusP.textContent = "✓ " + t("saved");
+          return;
+        }
+        // 3. Standard browser download (never hangs)
+        const tempUrl = URL.createObjectURL(item.blob);
+        const a = document.createElement("a");
+        a.href = tempUrl;
+        a.download = saveName;
+        a.rel = "noopener";
+        a.style.display = "none";
+        document.body.appendChild(a);
+        a.click();
+        setTimeout(() => { a.remove(); URL.revokeObjectURL(tempUrl); }, 2000);
+        statusP.className = "save-status ok";
+        statusP.textContent = "✓ " + t("saved");
       } catch (_) {
+        statusP.className = "save-status err";
+        statusP.textContent = t("saveErr");
+      } finally {
+        saveBtn.disabled = false;
+      }
+    };
+
+    const shareBtn = document.createElement("button");
+    shareBtn.className = "secondary-cta";
+    shareBtn.textContent = t("shareSave");
+    shareBtn.onclick = async () => {
+      statusP.className = "save-status";
+      statusP.textContent = t("saving");
+      try {
+        if (fsPlugin && sharePlugin && typeof sharePlugin.share === "function") {
+          const b64 = await blobToBase64(item.blob);
+          const written = await fsPlugin.writeFile({
+            path: saveName,
+            data: b64,
+            directory: "CACHE",
+            recursive: true
+          });
+          await sharePlugin.share({
+            title: saveName,
+            url: written.uri,
+            dialogTitle: t("shareSave")
+          });
+          statusP.className = "save-status ok";
+          statusP.textContent = "✓ " + t("shareDone");
+          return;
+        }
+        const file = new File([item.blob], saveName, { type: item.blob.type || (item.ext === "jpg" ? "image/jpeg" : "video/mp4") });
+        if (navigator.canShare && navigator.canShare({ files: [file] })) {
+          await navigator.share({ files: [file], title: saveName });
+          statusP.className = "save-status ok";
+          statusP.textContent = "✓ " + t("shareDone");
+          return;
+        }
+        // Fallback to direct save
+        saveBtn.click();
+      } catch (err) {
+        if (err && err.name === "AbortError") {
+          statusP.textContent = "";
+          return;
+        }
+        statusP.className = "save-status err";
         statusP.textContent = t("saveErr");
       }
     };
@@ -1843,7 +2252,7 @@ body.full #hud-tr{top:calc(var(--safe-t) + 56px)}
     closeBtn.textContent = t("close");
     closeBtn.onclick = () => box.classList.remove("open");
 
-    actions.append(saveBtn, delBtn, closeBtn);
+    actions.append(saveBtn, shareBtn, delBtn, closeBtn);
     box.replaceChildren(media, meta, actions, statusP);
     box.classList.add("open");
   }
@@ -1943,12 +2352,31 @@ body.full #hud-tr{top:calc(var(--safe-t) + 56px)}
       e.classList.add("pop");
       requestAnimationFrame(() => e.classList.remove("pop"));
     };
-    const save = () => new Promise(res => {
-      (LOOKS[look][14] ? makeInstantCanvas() : out).toBlob(b => {
-        if (b) showResultModal(addSessionItem(b, "jpg"));
-        res();
-      }, "image/jpeg", 0.95);
+    const canvasToJpegBlob = c => new Promise(res => {
+      let settled = false;
+      const done = b => { if (!settled) { settled = true; res(b); } };
+      const timer = setTimeout(() => {
+        try {
+          const dataUrl = c.toDataURL("image/jpeg", 0.94);
+          const bin = atob(dataUrl.split(",")[1]);
+          const arr = new Uint8Array(bin.length);
+          for (let i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+          done(new Blob([arr], { type: "image/jpeg" }));
+        } catch (_) { done(null); }
+      }, 2500);
+      try {
+        c.toBlob(b => { clearTimeout(timer); done(b); }, "image/jpeg", 0.94);
+      } catch (_) {
+        clearTimeout(timer);
+        done(null);
+      }
     });
+    const save = async () => {
+      const targetCanvas = LOOKS[look][14] ? makeInstantCanvas() : out;
+      const b = await canvasToJpegBlob(targetCanvas);
+      if (b) showResultModal(addSessionItem(b, "jpg"));
+      else note(t("saveErr"));
+    };
     if (!isCam) {
       const old = cap;
       cap = 4096; draw(); fx();
@@ -1959,6 +2387,11 @@ body.full #hud-tr{top:calc(var(--safe-t) + 56px)}
     counting = true;
     const live = src, old = cap, tr = stream.getVideoTracks()[0];
     const fl = isOn("flash"), front = facing === "user";
+    const meta = activeLensMeta();
+    // Critical fix for Samsung Galaxy S23 Ultra:
+    // ImageCapture.takePhoto() triggers Camera2 logical fallback and can switch Lens 4 (10x) -> Lens 3 (3x).
+    // When Exact Lens Lock is ON or using any non-main optical lens, capture directly from the active stream!
+    const useExactStream = isOn("exactLens") || (meta && !meta.isMain);
     let lit = false, bm = null;
     try {
       if (fl) {
@@ -1966,17 +2399,15 @@ body.full #hud-tr{top:calc(var(--safe-t) + 56px)}
         else { lit = await setTorch(true); if (!lit) note(t("noTorch")); }
         await wait(900);
       }
-      if (window.ImageCapture) {
+      if (!useExactStream && window.ImageCapture) {
         try {
           const ic = new ImageCapture(tr);
           const pc = await ic.getPhotoCapabilities();
           const o = pc.imageWidth ? { imageWidth: pc.imageWidth.max, imageHeight: pc.imageHeight.max } : {};
           bm = await createImageBitmap(await ic.takePhoto(o));
-          // a full-size shot that lost the light is replaced by the lit preview frame
           if (fl && brightness(bm) < brightness(live) * 0.65) { bm.close(); bm = null; }
         } catch (_) {}
       }
-      const low = !bm;
       if (bm) {
         const max = Math.min(4096, gl.getParameter(gl.MAX_TEXTURE_SIZE));
         const k = max / Math.max(bm.width, bm.height);
@@ -1985,7 +2416,6 @@ body.full #hud-tr{top:calc(var(--safe-t) + 56px)}
       }
       draw(); fx();
       await save();
-      if (low) note(t("lowRes"));
     } finally {
       src = live; cap = old;
       $("white").style.display = "none";
@@ -2153,6 +2583,7 @@ body.full #hud-tr{top:calc(var(--safe-t) + 56px)}
     renderLooks();
     renderDials();
     renderSamples();
+    if (isCam) loadLenses().catch(() => {});
     updateBadges();
   }
 
@@ -2226,7 +2657,7 @@ body.full #hud-tr{top:calc(var(--safe-t) + 56px)}
     press($("timer"), s > 0);
   };
 
-  ["peak", "zebra", "date", "flashFx", "sound", "polaroidDate", "histBtn", "flash"].forEach(id => {
+  ["peak", "zebra", "date", "flashFx", "sound", "polaroidDate", "histBtn", "flash", "exactLens"].forEach(id => {
     $(id).onclick = async () => {
       const next = !isOn(id);
       press($(id), next);
@@ -2277,6 +2708,53 @@ body.full #hud-tr{top:calc(var(--safe-t) + 56px)}
     selectLook(saved.look);
     selectDial(activeDial);
     still();
+  };
+
+  // Rename active lens (in-page modal — no native prompt)
+  $("renameLensBtn").onclick = () => {
+    const meta = activeLensMeta();
+    if (!meta) return;
+    const box = $("result");
+    const heading = document.createElement("div");
+    heading.style.fontSize = "14px";
+    heading.style.fontWeight = "700";
+    heading.textContent = t("lensRenamePrompt");
+    const inp = document.createElement("input");
+    inp.type = "text";
+    inp.className = "polaroid-caption";
+    inp.value = meta.name;
+    inp.style.width = "240px";
+    inp.style.maxWidth = "85vw";
+    const quickRow = document.createElement("div");
+    quickRow.className = "modal-actions";
+    ["0.6× فوق‌عریض", "1× اصلی", "3× تله‌فوتو", "10× پریسکوپ", "سلفی"].forEach(preset => {
+      const pb = document.createElement("button");
+      pb.textContent = preset;
+      pb.onclick = () => { inp.value = preset; };
+      quickRow.append(pb);
+    });
+    const acts = document.createElement("div");
+    acts.className = "modal-actions";
+    const ok = document.createElement("button");
+    ok.className = "primary";
+    ok.textContent = t("save");
+    ok.onclick = () => {
+      const v = inp.value.trim();
+      if (v) {
+        customLensNames[meta.device.deviceId] = v;
+        try { localStorage.setItem("darkroom-lens-names", JSON.stringify(customLensNames)); } catch (_) {}
+        loadLenses().catch(() => {});
+        note(t("lensRenamed"));
+      }
+      box.classList.remove("open");
+    };
+    const cancel = document.createElement("button");
+    cancel.textContent = t("close");
+    cancel.onclick = () => box.classList.remove("open");
+    acts.append(ok, cancel);
+    box.replaceChildren(heading, inp, quickRow, acts);
+    box.classList.add("open");
+    setTimeout(() => inp.focus(), 60);
   };
 
   // Compare Before/After (pointer hold or click)
@@ -2334,7 +2812,8 @@ body.full #hud-tr{top:calc(var(--safe-t) + 56px)}
       $("start").style.display = "none";
       $("go").disabled = false;
       $("compareBtn").hidden = false;
-    $("hist").hidden = !isOn("histBtn");
+      $("quickLens").hidden = true;
+      $("hist").hidden = !isOn("histBtn");
       draw();
     };
     im.onerror = () => {
@@ -2415,7 +2894,9 @@ body.full #hud-tr{top:calc(var(--safe-t) + 56px)}
   function setFullscreen(on) {
     press($("fs"), on);
     document.body.classList.toggle("full", on);
-    setTimeout(syncOverlaySizes, 100);
+    const lbl = $("fs").querySelector("span");
+    if (lbl) lbl.textContent = on ? t("exitFull") : t("fullscreen");
+    setTimeout(syncOverlaySizes, 120);
   }
   $("fs").onclick = () => {
     const on = !isOn("fs");
@@ -2465,14 +2946,6 @@ body.full #hud-tr{top:calc(var(--safe-t) + 56px)}
     };
   }).catch(() => {});
 })();
-</script>
-
-<script>
-if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost" || location.hostname === "127.0.0.1")) {
-  window.addEventListener("load", () => {
-    navigator.serviceWorker.register("./sw.js").catch(() => {});
-  });
-}
 </script>
 </body>
 </html>
