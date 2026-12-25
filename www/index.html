@@ -132,12 +132,18 @@ main{
 .topbar::-webkit-scrollbar{display:none}
 .topbar .group{display:flex;align-items:center;gap:6px;flex:none}
 .icon-btn{
-  padding:6px 10px;
+  padding:5px 9px;
   border-radius:99px;
   font-size:11.5px;
   font-weight:600;
-  min-height:30px;
+  min-height:32px;
   background:rgba(255,255,255,.07);
+}
+.icon-btn.sq{
+  width:32px;
+  height:32px;
+  padding:0;
+  font-size:13px;
 }
 #tc{
   direction:ltr;
@@ -429,6 +435,11 @@ body.rec #quickLens{pointer-events:none;opacity:.4}
 }
 .row::-webkit-scrollbar{display:none}
 .row.center{justify-content:safe center}
+.looks-strip,.cats{
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 18px,#000 calc(100% - 18px),transparent);
+  mask-image:linear-gradient(90deg,transparent,#000 18px,#000 calc(100% - 18px),transparent);
+  padding-inline:12px;
+}
 .cats button{font-size:11px;padding:4px 11px;border-radius:99px;background:rgba(255,255,255,.04)}
 .looks-strip button{
   padding:6px 12px;
@@ -705,6 +716,97 @@ body.full #compareBtn{bottom:108px}
 body.full #hud-tl{top:calc(var(--safe-t) + 56px)}
 body.full #hud-tr{top:calc(var(--safe-t) + 56px)}
 #white{position:fixed;inset:0;background:#fff;display:none;z-index:30}
+
+/* Pro Focus EV Control beside Reticle */
+#focusHud{
+  position:absolute;
+  pointer-events:none;
+  z-index:4;
+  opacity:0;
+  transform:translate(-50%,-50%) scale(1.18);
+  transition:opacity .22s var(--ease),transform .2s var(--ease);
+  display:flex;
+  align-items:center;
+  gap:8px;
+}
+#focusHud.show{opacity:1;transform:translate(-50%,-50%) scale(1);pointer-events:auto}
+#focusBox{
+  width:64px;
+  height:64px;
+  border:1.5px solid var(--accent);
+  border-radius:11px;
+  position:relative;
+  box-shadow:0 0 0 1px rgba(0,0,0,.35),inset 0 0 14px rgba(90,200,250,.10);
+  pointer-events:none;
+}
+#focusBox::before,#focusBox::after{
+  content:"";
+  position:absolute;
+  background:var(--accent);
+}
+#focusBox::before{width:7px;height:1.5px;top:50%;left:-1px;box-shadow:58px 0 0 var(--accent)}
+#focusBox::after{height:7px;width:1.5px;left:50%;top:-1px;box-shadow:0 58px 0 var(--accent)}
+#focusEvWrap{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:3px;
+  background:rgba(12,12,16,.66);
+  border:0.5px solid rgba(255,255,255,.16);
+  backdrop-filter:blur(16px);
+  -webkit-backdrop-filter:blur(16px);
+  border-radius:99px;
+  padding:8px 5px;
+  width:28px;
+}
+#focusEvWrap span{font-size:10px;line-height:1;color:var(--accent)}
+#focusEv{
+  writing-mode:vertical-lr;
+  direction:rtl;
+  width:6px;
+  height:68px;
+  background:rgba(255,255,255,.22);
+  border-radius:99px;
+  accent-color:var(--accent);
+  cursor:pointer;
+}
+#zoomHud{
+  position:absolute;
+  top:52px;
+  left:50%;
+  transform:translateX(-50%);
+  padding:4px 12px;
+  border-radius:99px;
+  font-size:12px;
+  font-weight:800;
+  color:var(--accent);
+  background:rgba(8,22,34,.74);
+  border:0.5px solid var(--accent-line);
+  backdrop-filter:blur(14px);
+  -webkit-backdrop-filter:blur(14px);
+  z-index:5;
+  pointer-events:none;
+  opacity:0;
+  transition:opacity .2s var(--ease);
+  direction:ltr;
+  font-variant-numeric:tabular-nums;
+}
+#zoomHud.show{opacity:1}
+#lensInfo{
+  font-size:10.5px;
+  color:var(--dim);
+  direction:ltr;
+  text-align:center;
+  padding:2px 8px;
+  border-radius:99px;
+  background:rgba(255,255,255,.04);
+  border:0.5px solid var(--line-soft);
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  max-width:100%;
+}
+#lensInfo b{color:var(--accent);font-weight:700}
 </style>
 </head>
 <body>
@@ -712,15 +814,15 @@ body.full #hud-tr{top:calc(var(--safe-t) + 56px)}
   <!-- Top Bar -->
   <header class="topbar">
     <div class="group">
-      <button id="flash" class="icon-btn" aria-pressed="false" title="Flash / Torch">⚡ <span data-i18n="flash">فلش</span></button>
+      <button id="flash" class="icon-btn sq" aria-pressed="false" title="Flash / Torch" aria-label="Flash">⚡</button>
       <button id="gridBtn" class="icon-btn" aria-pressed="false" title="Grid">⊞ <span id="gridLbl">3×3</span></button>
-      <button id="date" class="icon-btn" aria-pressed="false" title="Date stamp">🕒</button>
+      <button id="date" class="icon-btn sq" aria-pressed="false" title="Date stamp" aria-label="Date">🕒</button>
     </div>
     <span id="tc" aria-live="off"><span class="dot"></span><span id="tcText">00:00:00</span></span>
     <div class="group">
-      <button id="langBtn" class="icon-btn" title="Language">EN</button>
-      <button id="flip" class="icon-btn" title="Flip camera">⟲</button>
-      <button id="fs" class="icon-btn" aria-pressed="false" title="Fullscreen">⛶ <span data-i18n="fullscreen">تمام‌صفحه</span></button>
+      <button id="langBtn" class="icon-btn sq" title="Language">EN</button>
+      <button id="flip" class="icon-btn sq" title="Flip camera" aria-label="Flip">⟲</button>
+      <button id="fs" class="icon-btn sq" aria-pressed="false" title="Fullscreen" aria-label="Fullscreen">⛶</button>
     </div>
   </header>
 
@@ -729,7 +831,9 @@ body.full #hud-tr{top:calc(var(--safe-t) + 56px)}
     <canvas id="out"></canvas>
     <canvas id="assist"></canvas>
     <canvas id="gridCanvas"></canvas>
-    <div id="reticle"></div>
+    <div id="reticle" style="display:none"></div>
+    <div id="focusHud"><div id="focusBox"></div><div id="focusEvWrap" title="EV"><span>☀</span><input id="focusEv" type="range" min="-100" max="100" value="0" aria-label="Exposure"></div></div>
+    <div id="zoomHud">1.0×</div>
     <div id="flash-fx"></div>
 
     <div id="hud-tl">
@@ -739,7 +843,7 @@ body.full #hud-tr{top:calc(var(--safe-t) + 56px)}
 
     <div id="hud-tr">
       <span id="bLook" class="badge amber">Cinematic</span>
-      <span id="bSpec" class="badge">1080p · 30fps</span>
+      <span id="bSpec" class="badge">4K · 30fps</span>
       <span id="bLut" class="badge amber" hidden>LUT</span>
     </div>
 
@@ -749,10 +853,10 @@ body.full #hud-tr{top:calc(var(--safe-t) + 56px)}
     <div id="start">
       <div class="app-mark"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none"/></svg></div>
       <h1 data-i18n="title">Darkroom Pro</h1>
-      <p id="msg" role="status" data-i18n="welcome">برای عکاسی و فیلمبرداری سینمایی دوربین را فعال کنید یا با یکی از تصاویر نمونه تمامی فیلترها و ابزارها را تست کنید.</p>
+      <p id="msg" role="status" data-i18n="welcome">برای عکاسی و فیلمبرداری سینمایی دوربین را فعال کنید یا یک عکس از گالری باز کنید.</p>
       <div class="actions">
         <button class="primary" id="open" data-i18n="startCam">شروع دوربین</button>
-        <button class="secondary-cta" id="tryDemo" data-i18n="demoBtn">حالت نمونه (بدون دوربین)</button>
+        <label class="chip secondary-cta" style="width:100%;padding:10px 18px;border-radius:99px"><span data-i18n="gallery">باز کردن عکس</span><input id="fileStart" type="file" accept="image/*"></label>
       </div>
     </div>
 
@@ -787,6 +891,7 @@ body.full #hud-tr{top:calc(var(--safe-t) + 56px)}
     <!-- Panel 2: Lens & Ratio -->
     <div class="panel" data-panel="2" id="lens-panel" hidden>
       <div class="row center" id="lens"></div>
+      <div class="row center"><div id="lensInfo"></div></div>
       <div class="row center" style="gap:6px">
         <button id="exactLens" aria-pressed="true" data-i18n="exactLens">قفل دقیق لنز</button>
         <button id="renameLensBtn" data-i18n="renameLens">تغییر نام لنز</button>
@@ -799,7 +904,7 @@ body.full #hud-tr{top:calc(var(--safe-t) + 56px)}
     <!-- Panel 3: Tools -->
     <div class="panel" data-panel="3" hidden>
       <div class="row center">
-        <button id="q">1080p</button>
+        <button id="q">4K</button>
         <button id="fps">30fps</button>
         <button id="timer" aria-pressed="false">⏱ <span id="timerLbl">Off</span></button>
         <button id="sound" aria-pressed="true">🔊 <span data-i18n="shutterSnd">صدای شاتر</span></button>
@@ -809,6 +914,7 @@ body.full #hud-tr{top:calc(var(--safe-t) + 56px)}
         <button id="zebra" aria-pressed="false" data-i18n="zebra">راه‌راه نور (Zebra)</button>
         <button id="histBtn" aria-pressed="true" data-i18n="histogram">هیستوگرام</button>
         <button id="flashFx" aria-pressed="false" data-i18n="flashFx">افکت فلاش</button>
+        <button id="autoSave" aria-pressed="false" data-i18n="autoSave">ذخیره خودکار</button>
       </div>
     </div>
 
@@ -819,7 +925,7 @@ body.full #hud-tr{top:calc(var(--safe-t) + 56px)}
         <label class="chip">📷 <span data-i18n="nativeCam">دوربین گوشی</span><input id="sam" type="file" accept="image/*" capture="environment"></label>
         <button id="live" data-i18n="liveCam">دوربین زنده</button>
       </div>
-      <div class="row center" id="samples"></div>
+      <div class="row center" id="samples" hidden></div>
     </div>
 
     <!-- Panel 5: Instant Polaroid -->
@@ -896,13 +1002,13 @@ body.full #hud-tr{top:calc(var(--safe-t) + 56px)}
   const I18N = {
     fa: {
       title: "Darkroom Pro",
-      welcome: "برای عکاسی و فیلمبرداری سینمایی دوربین را فعال کنید یا با یکی از تصاویر نمونه تمام فیلترها و ابزارها را تست کنید.",
+      welcome: "برای عکاسی و فیلمبرداری سینمایی دوربین را فعال کنید یا یک عکس از گالری باز کنید.",
       startCam: "شروع دوربین",
       demoBtn: "حالت نمونه (بدون دوربین)",
       flash: "فلش",
       fullscreen: "تمام‌صفحه",
       exitFull: "خروج",
-      flashFx: "افکت فلاش", savePreset: "ذخیره پریست", loadPreset: "پریست من", presetSaved: "پریست ذخیره شد.", noPreset: "هنوز پریستی ذخیره نشده.", lowRes: "عکس با وضوح پیش‌نمایش ثبت شد.", noFocus: "فوکوس لمسی روی این لنز در دسترس نیست.", focused: "فوکوس تنظیم شد.", noManual: "این تنظیم اعمال نشد.", notKept: "در حافظه‌ی مرورگر ذخیره نشد؛ فایل را ذخیره کنید.", sure: "برای حذف دائمی دوباره بزنید",
+      flashFx: "افکت فلاش", autoSave: "ذخیره خودکار", autoSaved: "خودکار ذخیره شد.", vidAudioWarn: "دسترسی میکروفون داده نشد؛ ویدیو بدون صدا ضبط می‌شود.", savePreset: "ذخیره پریست", loadPreset: "پریست من", presetSaved: "پریست ذخیره شد.", noPreset: "هنوز پریستی ذخیره نشده.", lowRes: "عکس با وضوح پیش‌نمایش ثبت شد.", noFocus: "فوکوس لمسی روی این لنز در دسترس نیست.", focused: "فوکوس تنظیم شد.", noManual: "این تنظیم اعمال نشد.", notKept: "در حافظه‌ی مرورگر ذخیره نشد؛ فایل را ذخیره کنید.", sure: "برای حذف دائمی دوباره بزنید",
       compare: "مقایسه قبل",
       importLut: "افزودن LUT (.cube)",
       removeLut: "حذف LUT",
@@ -978,13 +1084,13 @@ body.full #hud-tr{top:calc(var(--safe-t) + 56px)}
     },
     en: {
       title: "Darkroom Pro",
-      welcome: "Start your camera for cinematic photo & video grading, or launch a built-in sample scene to test every film look and LUT.",
+      welcome: "Start your camera for cinematic photo & video grading, or open a photo from your gallery.",
       startCam: "Start camera",
       demoBtn: "Demo scene (no camera)",
       flash: "Flash",
       fullscreen: "Full",
       exitFull: "Exit",
-      flashFx: "Flash effect", savePreset: "Save preset", loadPreset: "My preset", presetSaved: "Preset saved.", noPreset: "No preset saved yet.", lowRes: "Captured at preview resolution.", noFocus: "Tap focus is not available on this lens.", focused: "Focus set.", noManual: "Setting not applied.", notKept: "Not kept in browser storage; save the file.", sure: "Tap again to delete for good",
+      flashFx: "Flash effect", autoSave: "Auto-save", autoSaved: "Auto-saved.", vidAudioWarn: "Microphone denied; recording without audio.", savePreset: "Save preset", loadPreset: "My preset", presetSaved: "Preset saved.", noPreset: "No preset saved yet.", lowRes: "Captured at preview resolution.", noFocus: "Tap focus is not available on this lens.", focused: "Focus set.", noManual: "Setting not applied.", notKept: "Not kept in browser storage; save the file.", sure: "Tap again to delete for good",
       compare: "Compare",
       importLut: "Import LUT (.cube)",
       removeLut: "Remove LUT",
@@ -1125,7 +1231,7 @@ body.full #hud-tr{top:calc(var(--safe-t) + 56px)}
   let gridIdx = 1;
   let fpsIdx = 1;
   let timerIdx = 0;
-  let cap = 1920;
+  let cap = 3840;
   let videoMode = false;
   let facing = "environment";
   let lensId = null;
@@ -1146,6 +1252,18 @@ body.full #hud-tr{top:calc(var(--safe-t) + 56px)}
   const press = (el, on) => el.setAttribute("aria-pressed", String(!!on));
   const isOn = id => $(id).getAttribute("aria-pressed") === "true";
   const wait = ms => new Promise(r => setTimeout(r, ms));
+  const haptic = (ms = 10) => { try { if (navigator.vibrate) navigator.vibrate(ms); } catch (_) {} };
+  function ensureLiveResume() {
+    if (!isCam || !src || src.tagName !== "VIDEO") return;
+    if (src.paused || src.readyState < 2) {
+      src.play().catch(() => {});
+    }
+    if (!loopAlive) {
+      loopAlive = true;
+      requestAnimationFrame(loop);
+    }
+  }
+  let loopAlive = true;
 
   let noteTimer = null;
   function note(text, ms = 3600) {
@@ -1543,6 +1661,10 @@ body.full #hud-tr{top:calc(var(--safe-t) + 56px)}
   const still = () => { if (src && !isCam) draw(); };
 
   function loop(now) {
+    loopAlive = true;
+    if (isCam && src && src.tagName === "VIDEO" && src.paused && !counting) {
+      src.play().catch(() => {});
+    }
     requestAnimationFrame(loop);
     if (!src || !isCam) return;
     const minDelta = 1000 / FPS_OPTS[fpsIdx] - 3;
@@ -1915,23 +2037,116 @@ body.full #hud-tr{top:calc(var(--safe-t) + 56px)}
     openCamera();
   }
 
+  let pendingZoom = null;
+
+  let zoomHudTimer = null;
+  let activeZoomLevel = 1;
+
+  function showZoomBadge(z, isHw) {
+    const el = $("zoomHud");
+    if (!el) return;
+    el.textContent = `${Number(z).toFixed(z % 1 === 0 ? 0 : 1)}×` + (isHw ? "" : " D");
+    el.classList.add("show");
+    clearTimeout(zoomHudTimer);
+    zoomHudTimer = setTimeout(() => el.classList.remove("show"), 1300);
+  }
+
+  function updateLensInfo() {
+    const el = $("lensInfo");
+    if (!el) return;
+    if (!isCam || !stream) { el.textContent = ""; return; }
+    const tr = stream.getVideoTracks()[0];
+    const st = tr && tr.getSettings ? tr.getSettings() : {};
+    const caps = tr && tr.getCapabilities ? tr.getCapabilities() : {};
+    const meta = activeLensMeta();
+    const res = st.width && st.height ? `${st.width}×${st.height}` : "—";
+    const zRange = caps.zoom ? `Zoom ${caps.zoom.min}–${caps.zoom.max}×` : "Digital Zoom";
+    const name = meta ? meta.name : (lang === "fa" ? "دوربین فعال" : "Active Camera");
+    el.innerHTML = "";
+    const b = document.createElement("b");
+    b.textContent = name;
+    el.append(b, document.createTextNode(`  ·  ${res}  ·  ${zRange}`));
+  }
+
+  async function applyOpticalZoom(zTarget, quiet = false) {
+    haptic(8);
+    const mainLens = detectedLenses.find(l => l.isMain) || detectedLenses.find(l => !l.isFront);
+    const tr = stream && stream.getVideoTracks()[0];
+    const curId = tr && tr.getSettings().deviceId;
+    const onMain = mainLens && curId === mainLens.device.deviceId;
+    if (!onMain && mainLens) {
+      pendingZoom = zTarget;
+      switchToLens(mainLens);
+      return;
+    }
+    if (!tr) return;
+    const caps = tr.getCapabilities ? tr.getCapabilities() : {};
+    if (caps.zoom && zTarget >= caps.zoom.min && zTarget <= caps.zoom.max) {
+      try {
+        await tr.applyConstraints({ advanced: [{ zoom: zTarget }] });
+        activeZoomLevel = zTarget;
+        V.zoom = 100;
+        showZoomBadge(zTarget, true);
+        if (!quiet) note(`${zTarget}× · ${lang === "fa" ? "زوم لنز" : "Optical Zoom"}`, 1400);
+        updateLensInfo();
+        loadLenses().catch(() => {});
+        return;
+      } catch (_) {}
+    }
+    // Smooth digital zoom fallback inside WebGL shader
+    activeZoomLevel = zTarget;
+    V.zoom = Math.min(400, Math.max(100, Math.round(zTarget * 100)));
+    if (activeDial === DIALS.findIndex(d => d[0] === "zoom")) selectDial(activeDial);
+    showZoomBadge(zTarget, false);
+    if (!quiet) note(`${zTarget}× · ${lang === "fa" ? "زوم دیجیتال" : "Digital Zoom"}`, 1400);
+    still();
+    updateLensInfo();
+    loadLenses().catch(() => {});
+  }
+
   async function loadLenses() {
     const devs = (await navigator.mediaDevices.enumerateDevices()).filter(d => d.kind === "videoinput");
     const tr = stream && stream.getVideoTracks()[0];
     const activeId = tr && tr.getSettings().deviceId;
+    const caps = tr && tr.getCapabilities ? tr.getCapabilities() : {};
+    const curZoom = tr && tr.getSettings().zoom ? tr.getSettings().zoom : 1;
+
+    if (pendingZoom !== null && tr) {
+      const z = pendingZoom;
+      pendingZoom = null;
+      if (caps.zoom && z >= caps.zoom.min && z <= caps.zoom.max) {
+        tr.applyConstraints({ advanced: [{ zoom: z }] }).catch(() => {});
+      }
+    }
+
     detectedLenses = devs
       .map((device, idx) => ({ device, ...classifyS23Lens(device, idx, devs.length) }))
       .sort((a, b) => a.order - b.order);
+
+    // Disambiguate multiple front cameras (common on Samsung One UI: wide selfie vs cropped selfie)
+    const fronts = detectedLenses.filter(l => l.isFront && !customLensNames[l.device.deviceId]);
+    if (fronts.length > 1) {
+      fronts.forEach((f, idx) => {
+        f.name = lang === "fa" ? (idx === 0 ? "سلفی اصلی" : `سلفی ${idx + 1}`) : (idx === 0 ? "Selfie Main" : `Selfie ${idx + 1}`);
+        f.spec = f.device.label ? f.device.label.replace(/^camera2?\s*/i, "Cam ") : (idx === 0 ? "26mm · f/2.2" : "Front Crop");
+      });
+    }
 
     const box = $("lens");
     const quick = $("quickLens");
     box.replaceChildren();
     quick.replaceChildren();
 
-    detectedLenses.forEach(meta => {
-      const isActive = meta.device.deviceId === activeId || (lensId && meta.device.deviceId === lensId);
+    const rearLenses = detectedLenses.filter(l => !l.isFront);
+    const hasDedicated3x = rearLenses.some(l => l.short === "3×");
+    const hasDedicated10x = rearLenses.some(l => l.short === "10×");
+    const isMainActive = rearLenses.some(l => l.isMain && (l.device.deviceId === activeId || (lensId && l.device.deviceId === lensId)));
 
-      // Detailed chip in Lens tab
+    // Render real videoinput lenses
+    detectedLenses.forEach(meta => {
+      const isLensSelected = meta.device.deviceId === activeId || (lensId && meta.device.deviceId === lensId);
+      const isActive = isLensSelected && !(meta.isMain && curZoom >= 2.5);
+
       const b = document.createElement("button");
       b.className = "lens-chip";
       const title = document.createElement("b");
@@ -1940,21 +2155,54 @@ body.full #hud-tr{top:calc(var(--safe-t) + 56px)}
       spec.textContent = meta.spec;
       b.append(title, spec);
       press(b, isActive);
-      b.onclick = () => switchToLens(meta);
+      b.onclick = () => { V.zoom = 100; switchToLens(meta); };
       box.append(b);
 
-      // Apple-style floating pill in viewfinder (rear lenses first; selfie via Flip or tab)
       if (!meta.isFront || detectedLenses.length <= 2) {
         const qb = document.createElement("button");
         qb.textContent = meta.short;
         qb.title = meta.name;
         press(qb, isActive);
-        qb.onclick = () => switchToLens(meta);
+        qb.onclick = () => { V.zoom = 100; switchToLens(meta); };
         quick.append(qb);
       }
     });
-    quick.hidden = !isCam || quick.children.length < 2;
 
+    // When Android WebView hides 3x/10x physical telephoto lenses (common on S23 Ultra),
+    // expose them directly via hardware zoom on the main camera!
+    const profile = detectPhoneProfile();
+    const zoomExtras = [];
+    zoomExtras.push({ z: 2, label: lang === "fa" ? "2× کراپ" : "2× Crop", short: "2×", spec: "46mm · Sensor" });
+    if (!hasDedicated3x) zoomExtras.push({ z: 3, label: lang === "fa" ? "3× تله‌فوتو" : "3× Telephoto", short: "3×", spec: "70mm · Zoom" });
+    if (!hasDedicated10x && (profile === "s23u" || (caps.zoom && caps.zoom.max >= 10))) {
+      zoomExtras.push({ z: 10, label: lang === "fa" ? "10× پریسکوپ" : "10× Periscope", short: "10×", spec: "230mm · Zoom" });
+    } else if (!hasDedicated10x && (profile === "s24u" || profile === "s25u" || (caps.zoom && caps.zoom.max >= 5))) {
+      zoomExtras.push({ z: 5, label: lang === "fa" ? "5× پریسکوپ" : "5× Periscope", short: "5×", spec: "111mm · Zoom" });
+    }
+
+    zoomExtras.forEach(zx => {
+      const activeZ = isMainActive && Math.abs(curZoom - zx.z) < 0.8;
+      const b = document.createElement("button");
+      b.className = "lens-chip";
+      const title = document.createElement("b");
+      title.textContent = zx.label;
+      const spec = document.createElement("small");
+      spec.textContent = zx.spec;
+      b.append(title, spec);
+      press(b, activeZ);
+      b.onclick = () => applyOpticalZoom(zx.z);
+      box.append(b);
+
+      const qb = document.createElement("button");
+      qb.textContent = zx.short;
+      qb.title = zx.label;
+      press(qb, activeZ);
+      qb.onclick = () => applyOpticalZoom(zx.z);
+      quick.append(qb);
+    });
+
+    quick.hidden = !isCam || quick.children.length < 2;
+    updateLensInfo();
     if (tr) renderManual(tr);
   }
 
@@ -2080,6 +2328,31 @@ body.full #hud-tr{top:calc(var(--safe-t) + 56px)}
     updateThumb();
     keep(record, entry);
     return entry;
+  }
+
+  async function autoSaveItem(item) {
+    try {
+      const capPlugins = (window.Capacitor && window.Capacitor.Plugins) || {};
+      const fsPlugin = capPlugins.Filesystem;
+      if (!fsPlugin || typeof fsPlugin.writeFile !== "function") return;
+      const b64 = await new Promise((resolve, reject) => {
+        const r = new FileReader();
+        r.onload = () => {
+          const s = String(r.result || "");
+          resolve(s.slice(s.indexOf(",") + 1));
+        };
+        r.onerror = () => reject(r.error);
+        r.readAsDataURL(item.blob);
+      });
+      const saveName = `DarkroomPro-${Date.now()}.${item.ext}`;
+      await fsPlugin.writeFile({
+        path: `Darkroom Pro/${saveName}`,
+        data: b64,
+        directory: "DOCUMENTS",
+        recursive: true
+      });
+      note("✓ " + t("autoSaved"), 2000);
+    } catch (_) {}
   }
 
   function updateThumb() {
@@ -2250,7 +2523,7 @@ body.full #hud-tr{top:calc(var(--safe-t) + 56px)}
 
     const closeBtn = document.createElement("button");
     closeBtn.textContent = t("close");
-    closeBtn.onclick = () => box.classList.remove("open");
+    closeBtn.onclick = () => { box.classList.remove("open"); ensureLiveResume(); };
 
     actions.append(saveBtn, shareBtn, delBtn, closeBtn);
     box.replaceChildren(media, meta, actions, statusP);
@@ -2292,8 +2565,63 @@ body.full #hud-tr{top:calc(var(--safe-t) + 56px)}
     }
   }
 
-  function toggleRecord() {
+  let polaroidRecRaf = null;
+  let polaroidCanvas = null;
+
+  function drawPolaroidFrame(targetCanvas, sourceCanvas, staticGrainCanvas) {
+    const S = sourceCanvas.width;
+    const m = Math.round(S * 0.056);
+    const top = Math.round(S * 0.068);
+    const bottom = Math.round(S * 0.27);
+    if (targetCanvas.width !== S + 2 * m || targetCanvas.height !== S + top + bottom) {
+      targetCanvas.width = S + 2 * m;
+      targetCanvas.height = S + top + bottom;
+    }
+    const x = targetCanvas.getContext("2d");
+    x.fillStyle = "#f4f1ea";
+    x.fillRect(0, 0, targetCanvas.width, targetCanvas.height);
+    if (staticGrainCanvas) x.drawImage(staticGrainCanvas, 0, 0, targetCanvas.width, targetCanvas.height);
+
+    // Draw filtered live frame inside the square window
+    x.drawImage(sourceCanvas, m, top, S, S);
+    x.strokeStyle = "rgba(0,0,0,0.28)";
+    x.lineWidth = Math.max(1, S * 0.003);
+    x.strokeRect(m, top, S, S);
+
+    // Subtle vintage light-leak glow on Polaroid video
+    if (LOOKS[look][13]) {
+      x.globalCompositeOperation = "screen";
+      [[0.08, 0.24, "#a0306a"], [0.92, 0.76, "#b5621c"]].forEach(([a, b, col]) => {
+        const X = m + S * a, Y = top + S * b;
+        const g = x.createRadialGradient(X, Y, 0, X, Y, S * 0.45);
+        g.addColorStop(0, col);
+        g.addColorStop(1, "#000");
+        x.fillStyle = g;
+        x.fillRect(m, top, S, S);
+      });
+      x.globalCompositeOperation = "source-over";
+    }
+
+    const capText = $("caption").value.trim();
+    const showDate = isOn("polaroidDate");
+    const cy = top + S + bottom * 0.5;
+    x.textAlign = "center";
+    if (capText) {
+      x.font = `700 ${Math.round(S * 0.056)}px Vazirmatn, Tahoma, sans-serif`;
+      x.fillStyle = "#2b2520";
+      x.fillText(capText, targetCanvas.width / 2, showDate ? cy - S * 0.025 : cy + S * 0.018);
+    }
+    if (showDate) {
+      x.font = `bold ${Math.round(S * 0.04)}px monospace`;
+      x.direction = "ltr";
+      x.fillStyle = "#b85d1a";
+      x.fillText(stampText(), targetCanvas.width / 2, capText ? cy + S * 0.065 : cy + S * 0.015);
+    }
+  }
+
+  async function toggleRecord() {
     if (rec) {
+      haptic(14);
       rec.stop();
       return;
     }
@@ -2305,13 +2633,69 @@ body.full #hud-tr{top:calc(var(--safe-t) + 56px)}
       note(t("noRec"));
       return;
     }
+    haptic(14);
+
+    // Ensure microphone audio track exists before recording
+    let extraAudio = [];
+    if (!stream.getAudioTracks().length) {
+      try {
+        const aStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        extraAudio = aStream.getAudioTracks();
+        extraAudio.forEach(tr => stream.addTrack(tr));
+      } catch (_) {
+        note(t("vidAudioWarn"), 3200);
+      }
+    }
+
     const fps = FPS_OPTS[fpsIdx];
-    const recStream = out.captureStream(fps);
+    const isPolaroidVideo = LOOKS[look][14] === 1;
+    let captureTarget = out;
+
+    // Real-time Polaroid video composition canvas
+    let grainOverlay = null;
+    if (isPolaroidVideo) {
+      polaroidCanvas = document.createElement("canvas");
+      const baseS = Math.min(1080, out.width || 1080);
+      polaroidCanvas.width = baseS + Math.round(baseS * 0.112);
+      polaroidCanvas.height = baseS + Math.round(baseS * 0.338);
+      grainOverlay = document.createElement("canvas");
+      grainOverlay.width = polaroidCanvas.width;
+      grainOverlay.height = polaroidCanvas.height;
+      const gx = grainOverlay.getContext("2d");
+      gx.fillStyle = "rgba(120, 105, 85, 0.065)";
+      for (let i = 0; i < 4200; i++) {
+        gx.fillRect(Math.random() * grainOverlay.width, Math.random() * grainOverlay.height, 2, 2);
+      }
+      const pumpPolaroid = () => {
+        if (!rec && polaroidRecRaf === null) return;
+        drawPolaroidFrame(polaroidCanvas, out, grainOverlay);
+        polaroidRecRaf = requestAnimationFrame(pumpPolaroid);
+      };
+      drawPolaroidFrame(polaroidCanvas, out, grainOverlay);
+      captureTarget = polaroidCanvas;
+      polaroidRecRaf = requestAnimationFrame(pumpPolaroid);
+    }
+
+    const recStream = captureTarget.captureStream(fps);
     const canvasTracks = recStream.getVideoTracks();
-    stream.getAudioTracks().forEach(tr => recStream.addTrack(tr));
-    const preferred = ["video/mp4", "video/webm;codecs=vp9,opus", "video/webm;codecs=vp8,opus", "video/webm"];
+    stream.getAudioTracks().forEach(tr => {
+      if (tr.readyState === "live") recStream.addTrack(tr);
+    });
+
+    // Prefer Samsung Gallery–compatible H.264+AAC MP4 first, then VP8/VP9+Opus WebM (guaranteed audio!)
+    const preferred = [
+      "video/mp4;codecs=avc1.42E01E,mp4a.40.2",
+      "video/mp4;codecs=avc1,mp4a.40.2",
+      "video/webm;codecs=vp8,opus",
+      "video/webm;codecs=vp9,opus",
+      "video/webm",
+      "video/mp4"
+    ];
     const mimeType = preferred.find(m => MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(m));
-    const opts = { videoBitsPerSecond: cap > 1920 ? 32e6 : 14e6 };
+    const opts = {
+      videoBitsPerSecond: cap > 1920 ? 32e6 : 16e6,
+      audioBitsPerSecond: 128000
+    };
     if (mimeType) opts.mimeType = mimeType;
 
     const parts = [];
@@ -2325,15 +2709,18 @@ body.full #hud-tr{top:calc(var(--safe-t) + 56px)}
 
     rec.ondataavailable = e => { if (e.data && e.data.size) parts.push(e.data); };
     rec.onstop = () => {
+      if (polaroidRecRaf !== null) { cancelAnimationFrame(polaroidRecRaf); polaroidRecRaf = null; }
       canvasTracks.forEach(tr => tr.stop());
       rec = null;
       setRecLock(false);
+      ensureLiveResume();
       const blob = new Blob(parts, { type: actualType });
       const item = addSessionItem(blob, ext);
+      if (isOn("autoSave")) autoSaveItem(item);
       showResultModal(item);
     };
     recStart = Date.now();
-    rec.start(500);
+    rec.start(400);
     setRecLock(true);
   }
 
@@ -2347,6 +2734,7 @@ body.full #hud-tr{top:calc(var(--safe-t) + 56px)}
 
   async function takePhoto() {
     const fx = () => {
+      haptic(12);
       playShutter();
       const e = $("flash-fx");
       e.classList.add("pop");
@@ -2357,7 +2745,7 @@ body.full #hud-tr{top:calc(var(--safe-t) + 56px)}
       const done = b => { if (!settled) { settled = true; res(b); } };
       const timer = setTimeout(() => {
         try {
-          const dataUrl = c.toDataURL("image/jpeg", 0.94);
+          const dataUrl = c.toDataURL("image/jpeg", 0.98);
           const bin = atob(dataUrl.split(",")[1]);
           const arr = new Uint8Array(bin.length);
           for (let i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
@@ -2365,7 +2753,7 @@ body.full #hud-tr{top:calc(var(--safe-t) + 56px)}
         } catch (_) { done(null); }
       }, 2500);
       try {
-        c.toBlob(b => { clearTimeout(timer); done(b); }, "image/jpeg", 0.94);
+        c.toBlob(b => { clearTimeout(timer); done(b); }, "image/jpeg", 0.98);
       } catch (_) {
         clearTimeout(timer);
         done(null);
@@ -2374,7 +2762,7 @@ body.full #hud-tr{top:calc(var(--safe-t) + 56px)}
     const save = async () => {
       const targetCanvas = LOOKS[look][14] ? makeInstantCanvas() : out;
       const b = await canvasToJpegBlob(targetCanvas);
-      if (b) showResultModal(addSessionItem(b, "jpg"));
+      if (b) { const it = addSessionItem(b, "jpg"); if (isOn("autoSave")) autoSaveItem(it); showResultModal(it); }
       else note(t("saveErr"));
     };
     if (!isCam) {
@@ -2422,6 +2810,7 @@ body.full #hud-tr{top:calc(var(--safe-t) + 56px)}
       if (lit) setTorch(false);
       counting = false;
       if (bm) bm.close();
+      ensureLiveResume();
     }
   }
 
@@ -2473,7 +2862,6 @@ body.full #hud-tr{top:calc(var(--safe-t) + 56px)}
     lookBtns.forEach((btn, idx) => {
       if (btn) press(btn, idx === i);
     });
-    if (LOOKS[i][14] && videoMode && !rec) setMode(false);
     updateBadges();
     still();
   }
@@ -2552,13 +2940,7 @@ body.full #hud-tr{top:calc(var(--safe-t) + 56px)}
 
   function renderSamples() {
     const box = $("samples");
-    box.replaceChildren();
-    t("sampleNames").forEach((name, idx) => {
-      const b = document.createElement("button");
-      b.textContent = "✦ " + name;
-      b.onclick = () => loadSample(idx);
-      box.append(b);
-    });
+    if (box) { box.replaceChildren(); box.hidden = true; }
   }
 
   function setMode(isVideo) {
@@ -2623,7 +3005,6 @@ body.full #hud-tr{top:calc(var(--safe-t) + 56px)}
   // ---------- Event Wiring ----------
   $("open").onclick = openCamera;
   $("live").onclick = openCamera;
-  $("tryDemo").onclick = () => loadSample(0);
   $("go").onclick = triggerCapture;
   $("mp").onclick = () => setMode(false);
   $("mv").onclick = () => setMode(true);
@@ -2657,7 +3038,7 @@ body.full #hud-tr{top:calc(var(--safe-t) + 56px)}
     press($("timer"), s > 0);
   };
 
-  ["peak", "zebra", "date", "flashFx", "sound", "polaroidDate", "histBtn", "flash", "exactLens"].forEach(id => {
+  ["peak", "zebra", "date", "flashFx", "sound", "polaroidDate", "histBtn", "flash", "exactLens", "autoSave"].forEach(id => {
     $(id).onclick = async () => {
       const next = !isOn(id);
       press($(id), next);
@@ -2779,17 +3160,71 @@ body.full #hud-tr{top:calc(var(--safe-t) + 56px)}
     } catch (_) { note(t("noFocus")); }
   }
 
-  // Tap-to-focus
+  // Pinch-to-Zoom directly on Viewfinder
+  let pinchStartDist = 0;
+  let pinchStartZoom = 1;
+  let pinchTimer = null;
+  const stageEl = $("stage");
+  stageEl.addEventListener("touchstart", e => {
+    if (e.touches.length === 2 && isCam) {
+      const dx = e.touches[0].clientX - e.touches[1].clientX;
+      const dy = e.touches[0].clientY - e.touches[1].clientY;
+      pinchStartDist = Math.hypot(dx, dy);
+      const tr = stream && stream.getVideoTracks()[0];
+      const st = tr && tr.getSettings ? tr.getSettings() : {};
+      pinchStartZoom = st.zoom || (V.zoom / 100) || 1;
+    }
+  }, { passive: true });
+  stageEl.addEventListener("touchmove", e => {
+    if (e.touches.length === 2 && isCam && pinchStartDist > 0) {
+      const dx = e.touches[0].clientX - e.touches[1].clientX;
+      const dy = e.touches[0].clientY - e.touches[1].clientY;
+      const ratio = Math.hypot(dx, dy) / pinchStartDist;
+      const tr = stream && stream.getVideoTracks()[0];
+      const caps = tr && tr.getCapabilities ? tr.getCapabilities() : {};
+      const maxZ = caps.zoom ? Math.min(10, caps.zoom.max) : 4;
+      const nextZ = Math.max(caps.zoom ? caps.zoom.min : 1, Math.min(maxZ, Number((pinchStartZoom * ratio).toFixed(2))));
+      clearTimeout(pinchTimer);
+      if (caps.zoom) {
+        tr.applyConstraints({ advanced: [{ zoom: nextZ }] }).catch(() => {});
+        activeZoomLevel = nextZ;
+        showZoomBadge(nextZ, true);
+      } else {
+        V.zoom = Math.round(nextZ * 100);
+        showZoomBadge(nextZ, false);
+        still();
+      }
+      pinchTimer = setTimeout(() => { updateLensInfo(); }, 180);
+    }
+  }, { passive: true });
+  stageEl.addEventListener("touchend", () => { pinchStartDist = 0; }, { passive: true });
+
+  // Tap-to-focus + floating EV slider
+  let focusHideTimer = null;
+  function keepFocusHudOpen() {
+    clearTimeout(focusHideTimer);
+    focusHideTimer = setTimeout(() => $("focusHud").classList.remove("show"), 2600);
+  }
+  $("focusEv").addEventListener("input", () => {
+    const val = Number($("focusEv").value);
+    V.exp = val;
+    if (activeDial === DIALS.findIndex(d => d[0] === "exp")) selectDial(activeDial);
+    still();
+    keepFocusHudOpen();
+  });
   out.addEventListener("click", e => {
     if (!src) return;
+    haptic(8);
     const rect = $("stage").getBoundingClientRect();
-    const r = $("reticle");
-    r.style.left = (e.clientX - rect.left) + "px";
-    r.style.top = (e.clientY - rect.top) + "px";
-    r.classList.add("show");
+    const hud = $("focusHud");
+    const lx = Math.min(rect.width - 56, Math.max(48, e.clientX - rect.left));
+    const ly = Math.min(rect.height - 56, Math.max(52, e.clientY - rect.top));
+    hud.style.left = lx + "px";
+    hud.style.top = ly + "px";
+    $("focusEv").value = V.exp;
+    hud.classList.add("show");
     focusAt(e);
-    clearTimeout(r._t);
-    r._t = setTimeout(() => r.classList.remove("show"), 900);
+    keepFocusHudOpen();
   });
 
   // Upload image handler (with proper ObjectURL cleanup)
@@ -2824,6 +3259,7 @@ body.full #hud-tr{top:calc(var(--safe-t) + 56px)}
     e.target.value = "";
   };
   $("file").onchange = handleFile;
+  if ($("fileStart")) $("fileStart").onchange = handleFile;
   $("sam").onchange = handleFile;
 
   // .cube LUT import
@@ -2859,7 +3295,7 @@ body.full #hud-tr{top:calc(var(--safe-t) + 56px)}
 
   // Session gallery controls
   $("lastThumb").onclick = openSessionGallery;
-  $("closeSession").onclick = () => $("sessionModal").classList.remove("open");
+  $("closeSession").onclick = () => { $("sessionModal").classList.remove("open"); ensureLiveResume(); };
   $("clearSession").onclick = () => {
     const b = $("clearSession");
     if (!b.dataset.sure) {
@@ -2894,8 +3330,7 @@ body.full #hud-tr{top:calc(var(--safe-t) + 56px)}
   function setFullscreen(on) {
     press($("fs"), on);
     document.body.classList.toggle("full", on);
-    const lbl = $("fs").querySelector("span");
-    if (lbl) lbl.textContent = on ? t("exitFull") : t("fullscreen");
+    $("fs").textContent = on ? "✕" : "⛶";
     setTimeout(syncOverlaySizes, 120);
   }
   $("fs").onclick = () => {
@@ -2924,6 +3359,10 @@ body.full #hud-tr{top:calc(var(--safe-t) + 56px)}
   });
   document.addEventListener("keyup", e => {
     if (e.key === "c" || e.key === "C") setCompare(false);
+  });
+
+  document.addEventListener("visibilitychange", () => {
+    if (!document.hidden) ensureLiveResume();
   });
 
   // Initialize
